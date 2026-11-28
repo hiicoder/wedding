@@ -1642,6 +1642,9 @@
 
           // Always start at Card 1 (स्नेह निमंत्रण) when opening the envelope
           showEvent(0);
+          if (!userMutedManually) {
+            playBackgroundMusic();
+          }
 
           const rect = openSealBtn.getBoundingClientRect();
           triggerSealBurst(
