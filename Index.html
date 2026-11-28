@@ -20,6 +20,51 @@
   </head>
 
   <body>
+    <!-- Background Invitation Audio (Optional: place your own music.mp3 in the same folder) -->
+    <audio id="bgMusic" loop preload="auto">
+      <source src="music.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- Floating Music Toggle Button -->
+    <button
+      type="button"
+      class="music-toggle-btn"
+      id="musicToggleBtn"
+      aria-label="संगीत चालू या बंद करें"
+      title="संगीत चालू / बंद करें"
+    >
+      <!-- Sound On Icon -->
+      <svg
+        class="icon-sound-on"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <!-- Sound Off Icon -->
+      <svg
+        class="icon-sound-off"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </button>
+
     <!-- Ambient Canvas2D Layer (Golden Bokeh, Dust, Petals & Celebratory Burst) -->
     <canvas id="ambientCanvas" aria-hidden="true"></canvas>
 
@@ -1871,6 +1916,140 @@
           const xNorm = e.clientX / window.innerWidth - 0.5;
           const yNorm = e.clientY / window.innerHeight - 0.5;
           envelopeEl.style.transform = `rotateX(${6 - yNorm * 8}deg) rotateY(${xNorm * 10}deg) rotateZ(${-1 + xNorm * 2.5}deg)`;
+        });
+
+        /* =========================================================
+           6.5. CALM BACKGROUND INVITATION AUDIO (MP3 + SYNTH FALLBACK)
+        ========================================================= */
+        const bgMusic = document.getElementById("bgMusic");
+        const musicToggleBtn = document.getElementById("musicToggleBtn");
+
+        let isMusicPlaying = false;
+        let userMutedManually = false;
+        let audioCtx = null;
+        let masterGain = null;
+        let chimeInterval = null;
+        let usingSynthFallback = false;
+
+        function startCalmSynth() {
+          const AudioContextClass =
+            window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+
+          if (!audioCtx) {
+            audioCtx = new AudioContextClass();
+            masterGain = audioCtx.createGain();
+            masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            masterGain.connect(audioCtx.destination);
+
+            // Warm Tanpura-like drone (Sa - Pa - Sa)
+            const droneFreqs = [130.81, 196.0, 261.63];
+            droneFreqs.forEach((freq, idx) => {
+              const osc = audioCtx.createOscillator();
+              const oscGain = audioCtx.createGain();
+              osc.type = idx === 1 ? "triangle" : "sine";
+              osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+              oscGain.gain.setValueAtTime(
+                idx === 0 ? 0.14 : 0.08,
+                audioCtx.currentTime,
+              );
+              osc.connect(oscGain);
+              oscGain.connect(masterGain);
+              osc.start();
+            });
+          }
+
+          if (audioCtx.state === "suspended") {
+            audioCtx.resume();
+          }
+
+          masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+          masterGain.gain.linearRampToValueAtTime(
+            0.22,
+            audioCtx.currentTime + 1.8,
+          );
+
+          // Gentle pentatonic chimes
+          if (!chimeInterval) {
+            const notes = [523.25, 587.33, 659.25, 783.99, 880.0];
+            chimeInterval = setInterval(() => {
+              if (!isMusicPlaying || !audioCtx || audioCtx.state !== "running")
+                return;
+              const now = audioCtx.currentTime;
+              const osc = audioCtx.createOscillator();
+              const gain = audioCtx.createGain();
+              osc.type = "sine";
+              osc.frequency.setValueAtTime(
+                notes[Math.floor(Math.random() * notes.length)],
+                now,
+              );
+              gain.gain.setValueAtTime(0.0001, now);
+              gain.gain.exponentialRampToValueAtTime(0.06, now + 0.4);
+              gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
+              osc.connect(gain);
+              gain.connect(masterGain);
+              osc.start(now);
+              osc.stop(now + 3.4);
+            }, 3400);
+          }
+
+          usingSynthFallback = true;
+          isMusicPlaying = true;
+          musicToggleBtn.classList.add("is-playing");
+        }
+
+        function stopCalmSynth() {
+          if (audioCtx && masterGain) {
+            masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+            masterGain.gain.linearRampToValueAtTime(
+              0.0001,
+              audioCtx.currentTime + 0.5,
+            );
+          }
+          isMusicPlaying = false;
+          musicToggleBtn.classList.remove("is-playing");
+        }
+
+        function playBackgroundMusic() {
+          if (isMusicPlaying) return;
+
+          if (bgMusic && !usingSynthFallback) {
+            bgMusic.volume = 0.35;
+            const playPromise = bgMusic.play();
+            if (playPromise !== undefined) {
+              playPromise
+                .then(() => {
+                  isMusicPlaying = true;
+                  musicToggleBtn.classList.add("is-playing");
+                })
+                .catch(() => {
+                  // No music.mp3 found or blocked -> use built-in calm synth
+                  startCalmSynth();
+                });
+              return;
+            }
+          }
+          startCalmSynth();
+        }
+
+        function pauseBackgroundMusic() {
+          if (usingSynthFallback) {
+            stopCalmSynth();
+          } else if (bgMusic) {
+            bgMusic.pause();
+            isMusicPlaying = false;
+            musicToggleBtn.classList.remove("is-playing");
+          }
+        }
+
+        musicToggleBtn.addEventListener("click", () => {
+          if (isMusicPlaying) {
+            userMutedManually = true;
+            pauseBackgroundMusic();
+          } else {
+            userMutedManually = false;
+            playBackgroundMusic();
+          }
         });
 
         /* =========================================================
