@@ -1,0 +1,1884 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>शुभ विवाह निमंत्रण — एक शुभ आरंभ</title>
+
+    <!-- Google Fonts: Tiro Devanagari Hindi, Yatra One & Cormorant Garamond -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&family=Yatra+One&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css" />
+    <style></style>
+  </head>
+
+  <body>
+    <!-- Ambient Canvas2D Layer (Golden Bokeh, Dust, Petals & Celebratory Burst) -->
+    <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+    <!-- Warm Breathing Candlelight Glow -->
+    <div class="candle-glow" aria-hidden="true"></div>
+
+    <!-- Slowly Rotating Inline SVG Mandala Watermark -->
+    <div class="mandala-watermark" aria-hidden="true">
+      <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle
+          cx="200"
+          cy="200"
+          r="185"
+          stroke="currentColor"
+          stroke-width="1"
+          stroke-dasharray="4 6"
+        />
+        <circle
+          cx="200"
+          cy="200"
+          r="160"
+          stroke="currentColor"
+          stroke-width="1.2"
+        />
+        <circle
+          cx="200"
+          cy="200"
+          r="122"
+          stroke="currentColor"
+          stroke-width="0.9"
+          stroke-dasharray="3 5"
+        />
+        <circle
+          cx="200"
+          cy="200"
+          r="80"
+          stroke="currentColor"
+          stroke-width="1"
+        />
+        <circle
+          cx="200"
+          cy="200"
+          r="36"
+          stroke="currentColor"
+          stroke-width="1"
+        />
+        <g stroke="currentColor" stroke-width="1">
+          <path d="M200 18 C218 58 218 96 200 120 C182 96 182 58 200 18 Z" />
+          <path
+            d="M200 18 C218 58 218 96 200 120 C182 96 182 58 200 18 Z"
+            transform="rotate(30 200 200)"
+          />
+          <path
+            d="M200 18 C218 58 218 96 200 120 C182 96 182 58 200 18 Z"
+            transform="rotate(60 200 200)"
+          />
+          <path
+            d="M200 18 C218 58 218 96 200 120 C182 96 182 58 200 18 Z"
+            transform="rotate(90 200 200)"
+          />
+          <path
+            d="M200 18 C218 58 218 96 200 120 C182 96 182 58 200 18 Z"
+            transform="rotate(120 200 200)"
+          />
+          <path
+            d="M200 18 C218 58 218 96 200 120 C182 96 182 58 200 18 Z"
+            transform="rotate(150 200 200)"
+          />
+          <path
+            d="M200 18 C218 58 218 96 200 120 C182 96 182 58 200 18 Z"
+            transform="rotate(180 200 200)"
+          />
+          <path
+            d="M200 18 C218 58 218 96 200 120 C182 96 182 58 200 18 Z"
+            transform="rotate(210 200 200)"
+          />
+          <path
+            d="M200 18 C218 58 218 96 200 120 C182 96 182 58 200 18 Z"
+            transform="rotate(240 200 200)"
+          />
+          <path
+            d="M200 18 C218 58 218 96 200 120 C182 96 182 58 200 18 Z"
+            transform="rotate(270 200 200)"
+          />
+          <path
+            d="M200 18 C218 58 218 96 200 120 C182 96 182 58 200 18 Z"
+            transform="rotate(300 200 200)"
+          />
+          <path
+            d="M200 18 C218 58 218 96 200 120 C182 96 182 58 200 18 Z"
+            transform="rotate(330 200 200)"
+          />
+        </g>
+      </svg>
+    </div>
+
+    <!-- =========================================================
+         MAIN SCENE (IMMEDIATELY VISIBLE ON LOAD)
+    ========================================================= -->
+    <main class="scene" id="scene">
+      <!-- Top Heading -->
+      <header class="top-heading">
+        <div class="invocation-row">
+          <span class="invocation-line"></span>
+          <span>॥ श्री गणेशाय नमः ॥</span>
+          <span class="invocation-line"></span>
+        </div>
+        <h1 class="main-title">एक शुभ आरंभ</h1>
+        <p class="main-subtitle">आपके लिए एक प्रेमपूर्ण निमंत्रण</p>
+      </header>
+
+      <!-- Centered 3D Royal Envelope -->
+      <section class="envelope-stage" aria-label="विवाह निमंत्रण लिफाफा">
+        <div class="envelope-wrapper">
+          <div class="envelope-shadow" aria-hidden="true"></div>
+
+          <div class="envelope" id="envelope">
+            <!-- LAYER 1: Envelope Back -->
+            <div class="envelope-back"></div>
+
+            <!-- LAYER 4: Inner Ganesha Peek Card (rises strictly ABOVE opened flap at z-index: 1) -->
+            <div class="peek-card" id="peekCard" aria-hidden="true">
+              <div class="peek-card-inner">
+                <span class="peek-ganesh-text">॥ श्री गणेशाय नमः ॥</span>
+
+                <!-- Mini Sacred Golden Lord Ganesha SVG -->
+                <svg
+                  class="peek-ganesha-svg"
+                  viewBox="0 0 120 120"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <defs>
+                    <linearGradient
+                      id="miniGaneshaGold"
+                      x1="15%"
+                      y1="10%"
+                      x2="85%"
+                      y2="90%"
+                    >
+                      <stop offset="0%" stop-color="#fff0b8" />
+                      <stop offset="45%" stop-color="#cf9932" />
+                      <stop offset="100%" stop-color="#7c4e0e" />
+                    </linearGradient>
+                  </defs>
+                  <circle
+                    cx="60"
+                    cy="60"
+                    r="52"
+                    stroke="url(#miniGaneshaGold)"
+                    stroke-width="1.2"
+                    stroke-dasharray="3 3"
+                    opacity="0.72"
+                  />
+                  <circle
+                    cx="60"
+                    cy="60"
+                    r="46"
+                    stroke="url(#miniGaneshaGold)"
+                    stroke-width="1"
+                    opacity="0.48"
+                  />
+                  <!-- 3-Tiered Crown -->
+                  <circle
+                    cx="60"
+                    cy="17"
+                    r="2.2"
+                    fill="url(#miniGaneshaGold)"
+                  />
+                  <path
+                    d="M53 27 C55 21 57.5 19 60 19 C62.5 19 65 21 67 27 Z"
+                    fill="url(#miniGaneshaGold)"
+                  />
+                  <path
+                    d="M46 36 C48 28 53 24 60 24 C67 24 72 28 74 36 Z"
+                    fill="url(#miniGaneshaGold)"
+                  />
+                  <path
+                    d="M47 35 Q60 32.5 73 35"
+                    stroke="#fff5d2"
+                    stroke-width="1.2"
+                    stroke-linecap="round"
+                  />
+                  <!-- Ears -->
+                  <path
+                    d="M44 43 C27 38 20 52 24 66 C27 76 37 78 44 71"
+                    fill="url(#miniGaneshaGold)"
+                    fill-opacity="0.22"
+                    stroke="url(#miniGaneshaGold)"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M76 43 C93 38 100 52 96 66 C93 76 83 78 76 71"
+                    fill="url(#miniGaneshaGold)"
+                    fill-opacity="0.22"
+                    stroke="url(#miniGaneshaGold)"
+                    stroke-width="2"
+                  />
+                  <!-- Head -->
+                  <path
+                    d="M44 52 C44 39 51 35 60 35 C69 35 76 39 76 52 C76 63 71 71 64 75"
+                    fill="url(#miniGaneshaGold)"
+                    fill-opacity="0.15"
+                    stroke="url(#miniGaneshaGold)"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <!-- Tilak -->
+                  <path
+                    d="M55.5 41 C55.5 47 64.5 47 64.5 41"
+                    stroke="#b93225"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                  />
+                  <circle cx="60" cy="43.5" r="1.6" fill="#d9462f" />
+                  <!-- Eyes -->
+                  <path
+                    d="M48.5 53 Q52 50.5 55.5 53"
+                    stroke="#5d3308"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M64.5 53 Q68 50.5 71.5 53"
+                    stroke="#5d3308"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                  />
+                  <!-- Curved Trunk & Modak -->
+                  <path
+                    d="M55 59 C54 72 48 80 42 82 C37 83.5 34 88 38 92 C42 96 49 93 48 87"
+                    stroke="url(#miniGaneshaGold)"
+                    stroke-width="4.2"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M65 59 C65 73 59 85 50 93 C44 98 35 97 34 90"
+                    stroke="url(#miniGaneshaGold)"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M49 67 L44 73"
+                    stroke="#fff7df"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M71 67 L75 72"
+                    stroke="#fff7df"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <circle cx="43.5" cy="89" r="3" fill="#e5a938" />
+                </svg>
+
+                <div class="peek-title">स्नेह निमंत्रण</div>
+                <div class="peek-subtitle">शुभ विवाह उत्सव</div>
+              </div>
+            </div>
+
+            <!-- LAYER 6: Side Folds & Front Lower Pocket -->
+            <div class="envelope-left"></div>
+            <div class="envelope-right"></div>
+            <div class="envelope-front">
+              <div class="envelope-front-shape"></div>
+              <svg
+                class="foil-overlay-svg"
+                viewBox="0 0 440 300"
+                preserveAspectRatio="none"
+                fill="none"
+              >
+                <defs>
+                  <linearGradient
+                    id="foilGradPocket"
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="0%"
+                  >
+                    <stop offset="0%" stop-color="#c9a24b" stop-opacity="0.4" />
+                    <stop
+                      offset="50%"
+                      stop-color="#faecc6"
+                      stop-opacity="0.9"
+                    />
+                    <stop
+                      offset="100%"
+                      stop-color="#c9a24b"
+                      stop-opacity="0.4"
+                    />
+                  </linearGradient>
+                </defs>
+                <polyline
+                  points="2,109 220,222 438,109"
+                  stroke="url(#foilGradPocket)"
+                  stroke-width="1.6"
+                />
+                <polyline
+                  points="2,121 220,234 438,121"
+                  stroke="url(#foilGradPocket)"
+                  stroke-width="0.8"
+                  stroke-opacity="0.5"
+                />
+              </svg>
+            </div>
+
+            <!-- LAYER 8 (closed) -> LAYER 1 (open past 90deg): 3D Top Flap with Gold Inner Lining -->
+            <div class="envelope-flap" id="envelopeFlap">
+              <div class="flap-face flap-front">
+                <svg
+                  class="foil-overlay-svg"
+                  viewBox="0 0 440 300"
+                  preserveAspectRatio="none"
+                  fill="none"
+                >
+                  <defs>
+                    <linearGradient
+                      id="foilGradFlap"
+                      x1="0%"
+                      y1="0%"
+                      x2="100%"
+                      y2="0%"
+                    >
+                      <stop
+                        offset="0%"
+                        stop-color="#c9a24b"
+                        stop-opacity="0.4"
+                      />
+                      <stop
+                        offset="50%"
+                        stop-color="#faecc6"
+                        stop-opacity="0.92"
+                      />
+                      <stop
+                        offset="100%"
+                        stop-color="#c9a24b"
+                        stop-opacity="0.4"
+                      />
+                    </linearGradient>
+                  </defs>
+                  <polyline
+                    points="4,2 220,168 436,2"
+                    stroke="url(#foilGradFlap)"
+                    stroke-width="1.6"
+                  />
+                  <polyline
+                    points="22,2 220,154 418,2"
+                    stroke="url(#foilGradFlap)"
+                    stroke-width="0.8"
+                    stroke-opacity="0.48"
+                  />
+                </svg>
+              </div>
+              <div class="flap-face flap-back"></div>
+            </div>
+
+            <!-- LAYER 12: Embossed Clickable Wax Seal -->
+            <div class="wax-seal-wrap" id="waxSealWrap">
+              <span class="seal-pulse" aria-hidden="true"></span>
+              <span class="seal-pulse seal-pulse-2" aria-hidden="true"></span>
+              <button
+                type="button"
+                class="wax-seal"
+                id="openSealBtn"
+                aria-label="विवाह निमंत्रण खोलने के लिए मुहर पर स्पर्श करें"
+              >
+                <svg
+                  class="wax-blob-svg"
+                  viewBox="0 0 120 120"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <defs>
+                    <radialGradient id="waxRimGrad" cx="35%" cy="30%" r="70%">
+                      <stop offset="0%" stop-color="#d85350" />
+                      <stop offset="42%" stop-color="#9e1f30" />
+                      <stop offset="80%" stop-color="#6b1021" />
+                      <stop offset="100%" stop-color="#420713" />
+                    </radialGradient>
+                  </defs>
+                  <path
+                    d="M60 4 C74 3 86 8 96 17 C107 26 115 39 116 55 C117 71 112 86 102 97 C91 109 76 116 59 116 C43 116 28 110 18 98 C8 86 3 72 4 56 C5 41 12 26 23 16 C34 7 46 5 60 4 Z"
+                    fill="url(#waxRimGrad)"
+                    stroke="rgba(243,217,150,0.38)"
+                    stroke-width="1"
+                  />
+                </svg>
+
+                <span class="seal-inner-stamp">
+                  <span class="seal-text-top">शुभ</span>
+                  <span class="seal-text-bottom">विवाह</span>
+                  <svg
+                    class="seal-motif"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 2C13.5 5.4 16 7 19.5 8.2C16 9.4 13.5 11 12 14.5C10.5 11 8 9.4 4.5 8.2C8 7 10.5 5.4 12 2Z"
+                    />
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Instruction & Footer -->
+      <footer class="bottom-area">
+        <div class="instruction-divider"></div>
+        <p class="instruction-text">निमंत्रण खोलने हेतु मुहर पर स्पर्श करें</p>
+        <svg
+          class="instruction-arrow"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <polyline points="19 12 12 19 5 12"></polyline>
+        </svg>
+        <div class="footer-blessing">WITH LOVE &amp; BLESSINGS</div>
+      </footer>
+    </main>
+
+    <!-- =========================================================
+         FULL CENTERED ROYAL INVITATION CARD OVERLAY (z-index: 40)
+    ========================================================= -->
+    <div
+      class="card-modal"
+      id="cardModal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="शुभ विवाह निमंत्रण पत्र"
+      aria-hidden="true"
+    >
+      <div class="modal-inner-stack">
+        <article class="royal-card" id="royalCard" data-theme="nimantran">
+          <!-- Animated Gold Shimmer Sweep -->
+          <div class="card-shimmer" id="cardShimmer" aria-hidden="true"></div>
+
+          <div class="card-frame-outer">
+            <div class="card-frame-inner">
+              <!-- 4 Inline SVG Filigree Corner Ornaments -->
+              <svg
+                class="svg-corner svg-corner-tl"
+                viewBox="0 0 60 60"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4 54 V12 C4 7.5 7.5 4 12 4 H54"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                />
+                <path
+                  d="M10 42 V16 C10 12.7 12.7 10 16 10 H42"
+                  stroke="currentColor"
+                  stroke-width="1"
+                  stroke-dasharray="2 2"
+                />
+                <path
+                  d="M12 12 C22 12 28 18 28 28 C18 28 12 22 12 12 Z"
+                  fill="currentColor"
+                  fill-opacity="0.18"
+                  stroke="currentColor"
+                  stroke-width="1.1"
+                />
+                <circle cx="16" cy="16" r="2.5" fill="currentColor" />
+                <circle cx="32" cy="10" r="1.5" fill="currentColor" />
+                <circle cx="10" cy="32" r="1.5" fill="currentColor" />
+              </svg>
+              <svg
+                class="svg-corner svg-corner-tr"
+                viewBox="0 0 60 60"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4 54 V12 C4 7.5 7.5 4 12 4 H54"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                />
+                <path
+                  d="M10 42 V16 C10 12.7 12.7 10 16 10 H42"
+                  stroke="currentColor"
+                  stroke-width="1"
+                  stroke-dasharray="2 2"
+                />
+                <path
+                  d="M12 12 C22 12 28 18 28 28 C18 28 12 22 12 12 Z"
+                  fill="currentColor"
+                  fill-opacity="0.18"
+                  stroke="currentColor"
+                  stroke-width="1.1"
+                />
+                <circle cx="16" cy="16" r="2.5" fill="currentColor" />
+                <circle cx="32" cy="10" r="1.5" fill="currentColor" />
+                <circle cx="10" cy="32" r="1.5" fill="currentColor" />
+              </svg>
+              <svg
+                class="svg-corner svg-corner-bl"
+                viewBox="0 0 60 60"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4 54 V12 C4 7.5 7.5 4 12 4 H54"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                />
+                <path
+                  d="M10 42 V16 C10 12.7 12.7 10 16 10 H42"
+                  stroke="currentColor"
+                  stroke-width="1"
+                  stroke-dasharray="2 2"
+                />
+                <path
+                  d="M12 12 C22 12 28 18 28 28 C18 28 12 22 12 12 Z"
+                  fill="currentColor"
+                  fill-opacity="0.18"
+                  stroke="currentColor"
+                  stroke-width="1.1"
+                />
+                <circle cx="16" cy="16" r="2.5" fill="currentColor" />
+                <circle cx="32" cy="10" r="1.5" fill="currentColor" />
+                <circle cx="10" cy="32" r="1.5" fill="currentColor" />
+              </svg>
+              <svg
+                class="svg-corner svg-corner-br"
+                viewBox="0 0 60 60"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4 54 V12 C4 7.5 7.5 4 12 4 H54"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                />
+                <path
+                  d="M10 42 V16 C10 12.7 12.7 10 16 10 H42"
+                  stroke="currentColor"
+                  stroke-width="1"
+                  stroke-dasharray="2 2"
+                />
+                <path
+                  d="M12 12 C22 12 28 18 28 28 C18 28 12 22 12 12 Z"
+                  fill="currentColor"
+                  fill-opacity="0.18"
+                  stroke="currentColor"
+                  stroke-width="1.1"
+                />
+                <circle cx="16" cy="16" r="2.5" fill="currentColor" />
+                <circle cx="32" cy="10" r="1.5" fill="currentColor" />
+                <circle cx="10" cy="32" r="1.5" fill="currentColor" />
+              </svg>
+
+              <!-- Scrollable Card Body (Nav below stays permanently pinned & visible) -->
+              <div class="card-scroll-area" id="cardScrollArea">
+                <div class="card-content-body" id="cardContentBody">
+                  <div class="card-ganesh-line">॥ श्री गणेशाय नमः ॥</div>
+
+                  <!-- Prominent Detailed Metallic Gold Lord Ganesha SVG -->
+                  <div class="ganesha-medallion">
+                    <div class="ganesha-halo" aria-hidden="true"></div>
+                    <svg
+                      class="ganesha-svg"
+                      viewBox="0 0 140 140"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      role="img"
+                      aria-label="श्री गणेश जी का पावन चित्र"
+                    >
+                      <defs>
+                        <linearGradient
+                          id="ganeshaGoldMain"
+                          x1="15%"
+                          y1="5%"
+                          x2="85%"
+                          y2="95%"
+                        >
+                          <stop offset="0%" stop-color="#fff2bf" />
+                          <stop offset="30%" stop-color="#e3b756" />
+                          <stop offset="68%" stop-color="#b57d22" />
+                          <stop offset="100%" stop-color="#7c4e0e" />
+                        </linearGradient>
+                        <linearGradient
+                          id="ganeshaGoldDeep"
+                          x1="0%"
+                          y1="0%"
+                          x2="100%"
+                          y2="100%"
+                        >
+                          <stop offset="0%" stop-color="#d8a23c" />
+                          <stop offset="100%" stop-color="#6c3f08" />
+                        </linearGradient>
+                        <radialGradient
+                          id="ganeshaAura"
+                          cx="50%"
+                          cy="48%"
+                          r="50%"
+                        >
+                          <stop
+                            offset="0%"
+                            stop-color="#ffeaa8"
+                            stop-opacity="0.45"
+                          />
+                          <stop
+                            offset="65%"
+                            stop-color="#d49e38"
+                            stop-opacity="0.12"
+                          />
+                          <stop
+                            offset="100%"
+                            stop-color="#d49e38"
+                            stop-opacity="0"
+                          />
+                        </radialGradient>
+                      </defs>
+
+                      <!-- Soft Glowing Lotus Halo -->
+                      <circle cx="70" cy="70" r="64" fill="url(#ganeshaAura)" />
+                      <circle
+                        cx="70"
+                        cy="70"
+                        r="61"
+                        stroke="url(#ganeshaGoldMain)"
+                        stroke-width="1.1"
+                        stroke-dasharray="3 3.5"
+                        opacity="0.82"
+                      />
+                      <circle
+                        cx="70"
+                        cy="70"
+                        r="55"
+                        stroke="url(#ganeshaGoldMain)"
+                        stroke-width="1.3"
+                        opacity="0.65"
+                      />
+
+                      <g
+                        stroke="url(#ganeshaGoldMain)"
+                        stroke-width="0.9"
+                        opacity="0.58"
+                      >
+                        <path
+                          d="M70 8 C73 13 73 16 70 19 C67 16 67 13 70 8 Z"
+                          fill="url(#ganeshaGoldMain)"
+                          fill-opacity="0.25"
+                        />
+                        <path
+                          d="M70 8 C73 13 73 16 70 19 C67 16 67 13 70 8 Z"
+                          transform="rotate(30 70 70)"
+                        />
+                        <path
+                          d="M70 8 C73 13 73 16 70 19 C67 16 67 13 70 8 Z"
+                          transform="rotate(60 70 70)"
+                        />
+                        <path
+                          d="M70 8 C73 13 73 16 70 19 C67 16 67 13 70 8 Z"
+                          transform="rotate(90 70 70)"
+                        />
+                        <path
+                          d="M70 8 C73 13 73 16 70 19 C67 16 67 13 70 8 Z"
+                          transform="rotate(120 70 70)"
+                        />
+                        <path
+                          d="M70 8 C73 13 73 16 70 19 C67 16 67 13 70 8 Z"
+                          transform="rotate(150 70 70)"
+                        />
+                        <path
+                          d="M70 8 C73 13 73 16 70 19 C67 16 67 13 70 8 Z"
+                          transform="rotate(180 70 70)"
+                        />
+                        <path
+                          d="M70 8 C73 13 73 16 70 19 C67 16 67 13 70 8 Z"
+                          transform="rotate(210 70 70)"
+                        />
+                        <path
+                          d="M70 8 C73 13 73 16 70 19 C67 16 67 13 70 8 Z"
+                          transform="rotate(240 70 70)"
+                        />
+                        <path
+                          d="M70 8 C73 13 73 16 70 19 C67 16 67 13 70 8 Z"
+                          transform="rotate(270 70 70)"
+                        />
+                        <path
+                          d="M70 8 C73 13 73 16 70 19 C67 16 67 13 70 8 Z"
+                          transform="rotate(300 70 70)"
+                        />
+                        <path
+                          d="M70 8 C73 13 73 16 70 19 C67 16 67 13 70 8 Z"
+                          transform="rotate(330 70 70)"
+                        />
+                      </g>
+
+                      <!-- 3-Tiered Mukut (Crown) -->
+                      <circle
+                        cx="70"
+                        cy="21"
+                        r="2.6"
+                        fill="url(#ganeshaGoldMain)"
+                      />
+                      <path
+                        d="M66 28 C67 24 68.5 22.5 70 22.5 C71.5 22.5 73 24 74 28 Z"
+                        fill="url(#ganeshaGoldMain)"
+                      />
+                      <path
+                        d="M58 35 C60 28 65 25 70 25 C75 25 80 28 82 35 Z"
+                        fill="url(#ganeshaGoldMain)"
+                        stroke="#7c4e0e"
+                        stroke-width="0.7"
+                      />
+                      <path
+                        d="M52 44 C53.5 36.5 60 33 70 33 C80 33 86.5 36.5 88 44 Z"
+                        fill="url(#ganeshaGoldMain)"
+                        stroke="#7c4e0e"
+                        stroke-width="0.8"
+                      />
+                      <path
+                        d="M54 41.5 Q70 38.5 86 41.5"
+                        stroke="#fff6d4"
+                        stroke-width="1.3"
+                        stroke-linecap="round"
+                      />
+                      <circle
+                        cx="70"
+                        cy="36.5"
+                        r="2"
+                        fill="#c53528"
+                        stroke="#fff3c4"
+                        stroke-width="0.6"
+                      />
+                      <circle cx="62" cy="38.5" r="1.2" fill="#fff3c4" />
+                      <circle cx="78" cy="38.5" r="1.2" fill="#fff3c4" />
+
+                      <!-- Graceful Ears -->
+                      <path
+                        d="M50 51 C33 44 23 56 26 73 C29 86 41 90 51 82"
+                        fill="url(#ganeshaGoldMain)"
+                        fill-opacity="0.22"
+                        stroke="url(#ganeshaGoldMain)"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M46 57 C36 54 31 62 33 72 C35 79 42 81 48 77"
+                        stroke="url(#ganeshaGoldDeep)"
+                        stroke-width="1.2"
+                        stroke-linecap="round"
+                        opacity="0.75"
+                      />
+                      <path
+                        d="M90 51 C107 44 117 56 114 73 C111 86 99 90 89 82"
+                        fill="url(#ganeshaGoldMain)"
+                        fill-opacity="0.22"
+                        stroke="url(#ganeshaGoldMain)"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M94 57 C104 54 109 62 107 72 C105 79 98 81 92 77"
+                        stroke="url(#ganeshaGoldDeep)"
+                        stroke-width="1.2"
+                        stroke-linecap="round"
+                        opacity="0.75"
+                      />
+
+                      <!-- Head & Forehead -->
+                      <path
+                        d="M50 61 C49 47 58 43 70 43 C82 43 91 47 90 61 C90 73 84 82 76 86"
+                        fill="url(#ganeshaGoldMain)"
+                        fill-opacity="0.16"
+                        stroke="url(#ganeshaGoldMain)"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                      />
+
+                      <!-- Forehead Tilak -->
+                      <path
+                        d="M64.5 48 C64.5 55.5 75.5 55.5 75.5 48"
+                        stroke="#b93225"
+                        stroke-width="1.9"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M67 49.5 C67 53 73 53 73 49.5"
+                        stroke="#f5d27a"
+                        stroke-width="1"
+                        stroke-linecap="round"
+                      />
+                      <circle cx="70" cy="51.2" r="1.9" fill="#c93527" />
+
+                      <!-- Gentle Eyes -->
+                      <path
+                        d="M55 58 Q59.5 55 64 57.5"
+                        stroke="url(#ganeshaGoldDeep)"
+                        stroke-width="1.3"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M76 57.5 Q80.5 55 85 58"
+                        stroke="url(#ganeshaGoldDeep)"
+                        stroke-width="1.3"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M56 62.5 Q60 60 63.5 62.5"
+                        stroke="#5d3308"
+                        stroke-width="1.9"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M76.5 62.5 Q80 60 84 62.5"
+                        stroke="#5d3308"
+                        stroke-width="1.9"
+                        stroke-linecap="round"
+                      />
+                      <circle cx="59.8" cy="62.2" r="1.1" fill="#5d3308" />
+                      <circle cx="80.2" cy="62.2" r="1.1" fill="#5d3308" />
+
+                      <!-- Curved Vamamukhi Trunk -->
+                      <path
+                        d="M63 68 C62 84 55 94 46 97 C39 99 36 105 41 110 C46 115 55 111 54 103 C53.5 99 49.5 98 48 101"
+                        stroke="url(#ganeshaGoldMain)"
+                        stroke-width="5.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M76 68 C76 86 68 102 56 111 C48 117 37 116 35 107"
+                        stroke="url(#ganeshaGoldDeep)"
+                        stroke-width="2.1"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M62 76 Q69 78 75 76"
+                        stroke="#fff3c4"
+                        stroke-width="1.1"
+                        stroke-linecap="round"
+                        opacity="0.8"
+                      />
+
+                      <!-- Tusks -->
+                      <path
+                        d="M56 76 C53 81 50 84 47 86"
+                        stroke="#fff8e2"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M84 76 C87 80 89 82 91 83"
+                        stroke="#fff8e2"
+                        stroke-width="2.3"
+                        stroke-linecap="round"
+                      />
+
+                      <!-- Modak -->
+                      <path
+                        d="M47 104 C47 101 49 99.5 50.5 99.5 C52 99.5 54 101 54 104 C54 106.5 52.5 108 50.5 108 C48.5 108 47 106.5 47 104 Z"
+                        fill="#e6a832"
+                        stroke="#7c4e0e"
+                        stroke-width="0.7"
+                      />
+
+                      <!-- Sacred Garland Base -->
+                      <path
+                        d="M52 117 Q70 124 88 117"
+                        stroke="url(#ganeshaGoldMain)"
+                        stroke-width="1.4"
+                        stroke-linecap="round"
+                        opacity="0.8"
+                      />
+                      <circle
+                        cx="70"
+                        cy="121"
+                        r="2.2"
+                        fill="url(#ganeshaGoldMain)"
+                      />
+                      <circle
+                        cx="62"
+                        cy="120"
+                        r="1.4"
+                        fill="url(#ganeshaGoldMain)"
+                        opacity="0.8"
+                      />
+                      <circle
+                        cx="78"
+                        cy="120"
+                        r="1.4"
+                        fill="url(#ganeshaGoldMain)"
+                        opacity="0.8"
+                      />
+                    </svg>
+                  </div>
+
+                  <div class="ceremony-label" id="eventLabel"></div>
+                  <h2 class="ceremony-title" id="eventTitle"></h2>
+
+                  <div class="filigree-divider-row" aria-hidden="true">
+                    <span class="filigree-wing"></span>
+                    <div class="ceremony-emblem" id="ceremonyEmblem"></div>
+                    <span class="filigree-wing"></span>
+                  </div>
+
+                  <!-- Standard Ceremony Description & Details (Cards 2-6) -->
+                  <p class="ceremony-desc" id="eventDescription"></p>
+
+                  <div class="details-panel" id="detailsPanel">
+                    <div class="detail-row">
+                      <svg
+                        class="detail-svg"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <rect
+                          x="3"
+                          y="4"
+                          width="18"
+                          height="18"
+                          rx="2"
+                          ry="2"
+                        ></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                      </svg>
+                      <span id="eventDate"></span>
+                    </div>
+
+                    <div class="detail-row">
+                      <svg
+                        class="detail-svg"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                      </svg>
+                      <span id="eventTime"></span>
+                    </div>
+
+                    <div class="detail-row">
+                      <svg
+                        class="detail-svg"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"
+                        ></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                      </svg>
+                      <span id="eventVenue"></span>
+                    </div>
+                  </div>
+
+                  <!-- Dedicated Formal Hindi Invitation & Couple Showcase (Card 1: स्नेह निमंत्रण) -->
+                  <div
+                    class="couple-invitation-box hidden-section"
+                    id="coupleInvitationBox"
+                  >
+                    <div class="guest-letter">
+                      <div class="guest-salutation" id="guestSalutation"></div>
+                      <p class="guest-message" id="guestMessage"></p>
+                    </div>
+
+                    <div class="couple-showcase">
+                      <div class="couple-person">
+                        <span class="couple-role-tag">वर</span>
+                        <div class="couple-name" id="groomName"></div>
+                        <div class="couple-parents" id="groomParents"></div>
+                      </div>
+
+                      <div class="couple-connector" aria-hidden="true">
+                        <span>✦ ♥</span>
+                        <span class="couple-connector-word">संग</span>
+                        <span>♥ ✦</span>
+                      </div>
+
+                      <div class="couple-person">
+                        <span class="couple-role-tag">वधू</span>
+                        <div class="couple-name" id="brideName"></div>
+                        <div class="couple-parents" id="brideParents"></div>
+                      </div>
+                    </div>
+
+                    <div class="family-closing" id="familyClosing"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pinned Always-Visible Page Navigation Controls -->
+              <div class="card-footer-nav">
+                <nav class="ceremony-nav-bar" aria-label="कार्यक्रम नेविगेशन">
+                  <button
+                    type="button"
+                    class="nav-pill-btn"
+                    id="prevEventBtn"
+                    aria-label="पिछला पृष्ठ"
+                  >
+                    <span>❮</span> पिछला
+                  </button>
+
+                  <div class="nav-center-meta">
+                    <div
+                      class="ceremony-dots"
+                      id="ceremonyDots"
+                      role="tablist"
+                      aria-label="कार्यक्रम चुनें"
+                    ></div>
+                    <div
+                      class="counter-caption"
+                      id="eventCounter"
+                      aria-live="polite"
+                    >
+                      01 / 06
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    class="nav-pill-btn"
+                    id="nextEventBtn"
+                    aria-label="अगला पृष्ठ"
+                  >
+                    अगला <span>❯</span>
+                  </button>
+                </nav>
+
+                <div class="nav-helper-hint">
+                  पृष्ठ बदलने के लिए बटन दबाएँ या स्वाइप करें
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Close Envelope Button -->
+        <button
+          type="button"
+          class="close-envelope-btn"
+          id="closeEnvelopeBtn"
+          aria-label="लिफाफा बंद करें"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+            />
+            <polyline points="22,6 12,13 2,6" />
+          </svg>
+          <span>लिफाफा बंद करें</span>
+        </button>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        const prefersReducedMotion =
+          window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* =========================================================
+           1. WEDDING CEREMONIES DATA (6 CARDS — स्नेह निमंत्रण IS CARD 1)
+        ========================================================= */
+        const weddingEvents = [
+          // 01 / 06: स्नेह निमंत्रण (FIRST CARD when envelope opens)
+          {
+            type: "couple",
+            theme: "nimantran",
+            glow: "rgba(218, 158, 74, 0.30)",
+            label: "मांगलिक परिणय निमंत्रण",
+            title: "स्नेह निमंत्रण",
+            salutation: "मान्यवर,",
+            message:
+              "परमपिता परमेश्वर की असीम अनुकम्पा से हमारे यहाँ निम्नलिखित मांगलिक अवसर पर आपकी सपरिवार स्नेहमयी उपस्थिति सादर प्रार्थनीय है।",
+            groomName: "चिरंजीव हिमांशु कुमार",
+            groomParents:
+              "सुपुत्र श्री हारगोविंद सिंह एवं श्रीमती रेखा कुमारी वर्मा",
+            brideName: "आयुष्मती विधि सत्संगी",
+            brideParents:
+              "सुपुत्री श्री ब्रह्मदेव कुमार आनंद एवं श्रीमती रूबी आनंद",
+            closing: "दर्शनाभिलाषी : समस्त परिवारजन",
+            emblem: `
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M24 9 C28 15 32 19 32 24 C32 29 28 33 24 37 C20 33 16 29 16 24 C16 19 20 15 24 9 Z" fill="currentColor" fill-opacity="0.16"/>
+                <path d="M10 24 C15 20 19 20 24 24 C29 20 33 20 38 24 C33 28 29 28 24 24 C19 28 15 28 10 24 Z" fill="currentColor" fill-opacity="0.12"/>
+                <circle cx="24" cy="24" r="2.5" fill="currentColor"/>
+              </svg>`,
+          },
+
+          // 02 / 06: तिलक समारोह
+          {
+            theme: "tilak",
+            glow: "rgba(222, 118, 52, 0.26)",
+            label: "शुभ तिलक मंगल बेला",
+            title: "तिलक समारोह",
+            description:
+              "स्नेह और सम्मान के इस शुभ अवसर पर<br>सपरिवार पधारकर आशीष प्रदान करें",
+            date: "तिथि : तारीख यहाँ लिखें",
+            time: "समय : दोपहर 12:00 बजे",
+            venue: "स्थान : समारोह स्थल का नाम",
+            emblem: `
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <path d="M24 7 C28 15 29 22 24 31 C19 22 20 15 24 7 Z" fill="currentColor" fill-opacity="0.22"/>
+                <circle cx="24" cy="21" r="2.5" fill="currentColor"/>
+                <path d="M12 36 C16 39 32 39 36 36"/>
+                <path d="M16 33 C19 35 29 35 32 33"/>
+                <circle cx="15" cy="21" r="1.5" fill="currentColor"/>
+                <circle cx="33" cy="21" r="1.5" fill="currentColor"/>
+              </svg>`,
+          },
+
+          // 03 / 06: मेहंदी समारोह
+          {
+            theme: "mehndi",
+            glow: "rgba(98, 152, 86, 0.25)",
+            label: "रंग, रीत और प्रेम",
+            title: "मेहंदी समारोह",
+            description:
+              "हाथों में मेहंदी, दिलों में खुशियाँ<br>आपकी उपस्थिति इस उत्सव की शोभा है",
+            date: "तिथि : तारीख यहाँ लिखें",
+            time: "समय : शाम 4:00 बजे",
+            venue: "स्थान : समारोह स्थल का नाम",
+            emblem: `
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <path d="M24 40 C13 34 10 22 24 8 C38 22 35 34 24 40 Z" fill="currentColor" fill-opacity="0.14"/>
+                <path d="M24 8 V40"/>
+                <path d="M24 18 C20 16 18 19 17 22"/>
+                <path d="M24 18 C28 16 30 19 31 22"/>
+                <path d="M24 26 C19 25 16 28 16 31"/>
+                <path d="M24 26 C29 25 32 28 32 31"/>
+                <circle cx="24" cy="14" r="1.5" fill="currentColor"/>
+              </svg>`,
+          },
+
+          // 04 / 06: हल्दी समारोह
+          {
+            theme: "haldi",
+            glow: "rgba(235, 185, 65, 0.28)",
+            label: "पीले रंग में सजा मंगल अवसर",
+            title: "हल्दी समारोह",
+            description:
+              "हल्दी की खुशियों और अपनों के संग<br>आइए इस दिन को यादगार बनाएँ",
+            date: "तिथि : तारीख यहाँ लिखें",
+            time: "समय : सुबह 10:00 बजे",
+            venue: "स्थान : समारोह स्थल का नाम",
+            emblem: `
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="24" cy="24" r="6" fill="currentColor" fill-opacity="0.25"/>
+                <path d="M24 6 C27 12 27 15 24 18 C21 15 21 12 24 6 Z"/>
+                <path d="M24 42 C27 36 27 33 24 30 C21 33 21 36 24 42 Z"/>
+                <path d="M6 24 C12 21 15 21 18 24 C15 27 12 27 6 24 Z"/>
+                <path d="M42 24 C36 21 33 21 30 24 C33 27 36 27 42 24 Z"/>
+                <path d="M11 11 C17 13 19 15 20 20 C15 19 13 17 11 11 Z"/>
+                <path d="M37 11 C31 13 29 15 28 20 C33 19 35 17 37 11 Z"/>
+                <path d="M11 37 C17 35 19 33 20 28 C15 29 13 31 11 37 Z"/>
+                <path d="M37 37 C31 35 29 33 28 28 C33 29 35 31 37 37 Z"/>
+              </svg>`,
+          },
+
+          // 05 / 06: मड़वा समारोह
+          {
+            theme: "madwa",
+            glow: "rgba(218, 165, 72, 0.26)",
+            label: "वैदिक मंगल परंपरा",
+            title: "मड़वा समारोह",
+            description:
+              "मंगल गीतों और पावन रीति-रिवाजों के संग<br>विवाह उत्सव की शुभ शुरुआत",
+            date: "तिथि : तारीख यहाँ लिखें",
+            time: "समय : सुबह 9:00 बजे",
+            venue: "स्थान : समारोह स्थल का नाम",
+            emblem: `
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 24 C14 31 17 38 24 38 C31 38 34 31 32 24 C30 20 18 20 16 24 Z" fill="currentColor" fill-opacity="0.16"/>
+                <path d="M19 20 L18 16 H30 L29 20"/>
+                <path d="M24 16 C22 11 17 9 14 11 C16 14 19 16 24 16 Z"/>
+                <path d="M24 16 C26 11 31 9 34 11 C32 14 29 16 24 16 Z"/>
+                <path d="M24 16 C22 11 22 7 24 6 C26 7 26 11 24 16 Z"/>
+                <line x1="17" y1="38" x2="31" y2="38"/>
+              </svg>`,
+          },
+
+          // 06 / 06: शुभ विवाह
+          {
+            theme: "wedding",
+            glow: "rgba(212, 92, 114, 0.28)",
+            label: "प्रेम के पावन बंधन का उत्सव",
+            title: "शुभ विवाह",
+            description:
+              "दो दिलों के मिलन और नए जीवन के शुभारंभ पर<br>आपका स्नेह एवं आशीर्वाद प्रार्थनीय है",
+            date: "तिथि : तारीख यहाँ लिखें",
+            time: "समय : रात्रि 7:00 बजे",
+            venue: "स्थान : समारोह स्थल का नाम",
+            emblem: `
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <path d="M24 34 C16 29 10 23 10 17 C10 13 13.5 10 17.5 10 C20.5 10 22.8 11.7 24 14 C25.2 11.7 27.5 10 30.5 10 C34.5 10 38 13 38 17 C38 23 32 29 24 34 Z" fill="currentColor" fill-opacity="0.18"/>
+                <path d="M12 38 Q24 43 36 38"/>
+                <circle cx="24" cy="21" r="2" fill="currentColor"/>
+              </svg>`,
+          },
+        ];
+
+        /* =========================================================
+           2. DOM REFERENCES
+        ========================================================= */
+        const sceneEl = document.getElementById("scene");
+        const envelopeEl = document.getElementById("envelope");
+        const envelopeFlap = document.getElementById("envelopeFlap");
+        const peekCard = document.getElementById("peekCard");
+        const waxSealWrap = document.getElementById("waxSealWrap");
+        const openSealBtn = document.getElementById("openSealBtn");
+
+        const cardModal = document.getElementById("cardModal");
+        const royalCard = document.getElementById("royalCard");
+        const cardShimmer = document.getElementById("cardShimmer");
+        const cardScrollArea = document.getElementById("cardScrollArea");
+        const cardContentBody = document.getElementById("cardContentBody");
+
+        const ceremonyEmblem = document.getElementById("ceremonyEmblem");
+        const eventLabel = document.getElementById("eventLabel");
+        const eventTitle = document.getElementById("eventTitle");
+        const eventDescription = document.getElementById("eventDescription");
+        const eventDate = document.getElementById("eventDate");
+        const eventTime = document.getElementById("eventTime");
+        const eventVenue = document.getElementById("eventVenue");
+
+        const detailsPanel = document.getElementById("detailsPanel");
+        const coupleInvitationBox = document.getElementById(
+          "coupleInvitationBox",
+        );
+        const guestSalutation = document.getElementById("guestSalutation");
+        const guestMessage = document.getElementById("guestMessage");
+        const groomName = document.getElementById("groomName");
+        const groomParents = document.getElementById("groomParents");
+        const brideName = document.getElementById("brideName");
+        const brideParents = document.getElementById("brideParents");
+        const familyClosing = document.getElementById("familyClosing");
+
+        const prevEventBtn = document.getElementById("prevEventBtn");
+        const nextEventBtn = document.getElementById("nextEventBtn");
+        const ceremonyDots = document.getElementById("ceremonyDots");
+        const eventCounter = document.getElementById("eventCounter");
+        const closeEnvelopeBtn = document.getElementById("closeEnvelopeBtn");
+
+        let isOpened = false;
+        let isAnimating = false;
+        let currentEventIndex = 0;
+        let timers = [];
+
+        function clearTimers() {
+          timers.forEach((id) => clearTimeout(id));
+          timers = [];
+        }
+
+        function schedule(fn, ms) {
+          const id = setTimeout(fn, ms);
+          timers.push(id);
+          return id;
+        }
+
+        /* =========================================================
+           3. CANVAS2D AMBIENT ENGINE (WRAPPED SAFELY IN TRY/CATCH)
+        ========================================================= */
+        let triggerSealBurst = function () {};
+
+        try {
+          const canvas = document.getElementById("ambientCanvas");
+          const ctx =
+            canvas && canvas.getContext ? canvas.getContext("2d") : null;
+
+          if (ctx) {
+            let width = 0;
+            let height = 0;
+            let dpr = 1;
+
+            const bokehOrbs = [];
+            const goldDust = [];
+            const petals = [];
+            const burstParticles = [];
+
+            function resizeCanvas() {
+              dpr = Math.min(window.devicePixelRatio || 1, 2);
+              width = window.innerWidth;
+              height = window.innerHeight;
+              canvas.width = Math.floor(width * dpr);
+              canvas.height = Math.floor(height * dpr);
+              ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            function initParticles() {
+              resizeCanvas();
+              bokehOrbs.length = 0;
+              goldDust.length = 0;
+              petals.length = 0;
+
+              const isMobile = width < 640;
+
+              const bokehCount = isMobile ? 10 : 18;
+              for (let i = 0; i < bokehCount; i++) {
+                bokehOrbs.push({
+                  x: Math.random() * width,
+                  y: Math.random() * height,
+                  r: 22 + Math.random() * 52,
+                  vx: (Math.random() - 0.5) * 0.16,
+                  vy: -0.08 - Math.random() * 0.16,
+                  alpha: 0.03 + Math.random() * 0.055,
+                  phase: Math.random() * Math.PI * 2,
+                });
+              }
+
+              const dustCount = isMobile ? 42 : 80;
+              for (let i = 0; i < dustCount; i++) {
+                goldDust.push({
+                  x: Math.random() * width,
+                  y: Math.random() * height,
+                  r: 0.8 + Math.random() * 1.9,
+                  vx: (Math.random() - 0.5) * 0.24,
+                  vy: -0.2 - Math.random() * 0.42,
+                  alpha: 0.25 + Math.random() * 0.65,
+                  twinkleSpeed: 0.02 + Math.random() * 0.035,
+                  phase: Math.random() * Math.PI * 2,
+                });
+              }
+
+              const petalCount = isMobile ? 10 : 16;
+              const petalColors = [
+                "rgba(232, 162, 54, 0.34)",
+                "rgba(214, 112, 62, 0.30)",
+                "rgba(186, 62, 88, 0.32)",
+                "rgba(243, 206, 128, 0.28)",
+              ];
+              for (let i = 0; i < petalCount; i++) {
+                petals.push({
+                  x: Math.random() * width,
+                  y: Math.random() * height,
+                  size: 6 + Math.random() * 7,
+                  vy: -0.26 - Math.random() * 0.4,
+                  swayAmp: 0.4 + Math.random() * 0.6,
+                  swayFreq: 0.012 + Math.random() * 0.015,
+                  angle: Math.random() * Math.PI * 2,
+                  spin: (Math.random() - 0.5) * 0.02,
+                  color: petalColors[i % petalColors.length],
+                  phase: Math.random() * Math.PI * 2,
+                });
+              }
+            }
+
+            triggerSealBurst = function (originX, originY) {
+              if (prefersReducedMotion) return;
+              const count = 64;
+              const colors = [
+                "#fff4cf",
+                "#f3d485",
+                "#d9a441",
+                "#e8963c",
+                "#d44d6a",
+              ];
+              for (let i = 0; i < count; i++) {
+                const angle =
+                  (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.28;
+                const speed = 2.4 + Math.random() * 7.2;
+                const isPetal = i % 4 === 0;
+                burstParticles.push({
+                  x: originX,
+                  y: originY,
+                  vx: Math.cos(angle) * speed,
+                  vy: Math.sin(angle) * speed - 1.2,
+                  size: isPetal
+                    ? 5 + Math.random() * 5
+                    : 1.5 + Math.random() * 2.8,
+                  alpha: 1,
+                  decay: 0.012 + Math.random() * 0.014,
+                  gravity: isPetal ? 0.045 : 0.075,
+                  drag: 0.965,
+                  isPetal,
+                  angle: Math.random() * Math.PI * 2,
+                  spin: (Math.random() - 0.5) * 0.14,
+                  color: colors[Math.floor(Math.random() * colors.length)],
+                });
+              }
+            };
+
+            function drawPetal(x, y, size, angle, color, alpha) {
+              ctx.save();
+              ctx.translate(x, y);
+              ctx.rotate(angle);
+              ctx.globalAlpha = alpha;
+              ctx.fillStyle = color;
+              ctx.beginPath();
+              ctx.moveTo(0, -size);
+              ctx.bezierCurveTo(
+                size * 0.75,
+                -size * 0.55,
+                size * 0.65,
+                size * 0.6,
+                0,
+                size,
+              );
+              ctx.bezierCurveTo(
+                -size * 0.65,
+                size * 0.6,
+                -size * 0.75,
+                -size * 0.55,
+                0,
+                -size,
+              );
+              ctx.fill();
+              ctx.restore();
+            }
+
+            let tick = 0;
+
+            function animateCanvas() {
+              try {
+                ctx.clearRect(0, 0, width, height);
+                tick += 1;
+
+                for (let i = 0; i < bokehOrbs.length; i++) {
+                  const b = bokehOrbs[i];
+                  if (!prefersReducedMotion) {
+                    b.x += b.vx + Math.sin(tick * 0.008 + b.phase) * 0.12;
+                    b.y += b.vy;
+                    if (b.y < -b.r) {
+                      b.y = height + b.r;
+                      b.x = Math.random() * width;
+                    }
+                    if (b.x < -b.r) b.x = width + b.r;
+                    if (b.x > width + b.r) b.x = -b.r;
+                  }
+                  const grad = ctx.createRadialGradient(
+                    b.x,
+                    b.y,
+                    0,
+                    b.x,
+                    b.y,
+                    b.r,
+                  );
+                  grad.addColorStop(0, `rgba(245, 212, 134, ${b.alpha})`);
+                  grad.addColorStop(1, "rgba(245, 212, 134, 0)");
+                  ctx.fillStyle = grad;
+                  ctx.beginPath();
+                  ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+                  ctx.fill();
+                }
+
+                for (let i = 0; i < goldDust.length; i++) {
+                  const d = goldDust[i];
+                  if (!prefersReducedMotion) {
+                    d.x += d.vx + Math.sin(tick * 0.015 + d.phase) * 0.14;
+                    d.y += d.vy;
+                    if (d.y < -10) {
+                      d.y = height + 10;
+                      d.x = Math.random() * width;
+                    }
+                    if (d.x < -10) d.x = width + 10;
+                    if (d.x > width + 10) d.x = -10;
+                  }
+                  const twinkle =
+                    0.55 + 0.45 * Math.sin(tick * d.twinkleSpeed + d.phase);
+                  ctx.fillStyle = `rgba(250, 232, 178, ${d.alpha * twinkle})`;
+                  ctx.beginPath();
+                  ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+                  ctx.fill();
+                }
+
+                for (let i = 0; i < petals.length; i++) {
+                  const p = petals[i];
+                  if (!prefersReducedMotion) {
+                    p.y += p.vy;
+                    p.x += Math.sin(tick * p.swayFreq + p.phase) * p.swayAmp;
+                    p.angle += p.spin;
+                    if (p.y < -20) {
+                      p.y = height + 20;
+                      p.x = Math.random() * width;
+                    }
+                  }
+                  drawPetal(p.x, p.y, p.size, p.angle, p.color, 1);
+                }
+
+                for (let i = burstParticles.length - 1; i >= 0; i--) {
+                  const bp = burstParticles[i];
+                  bp.vx *= bp.drag;
+                  bp.vy *= bp.drag;
+                  bp.vy += bp.gravity;
+                  bp.x += bp.vx;
+                  bp.y += bp.vy;
+                  bp.angle += bp.spin;
+                  bp.alpha -= bp.decay;
+                  if (bp.alpha <= 0) {
+                    burstParticles.splice(i, 1);
+                    continue;
+                  }
+                  if (bp.isPetal) {
+                    drawPetal(
+                      bp.x,
+                      bp.y,
+                      bp.size,
+                      bp.angle,
+                      bp.color,
+                      bp.alpha,
+                    );
+                  } else {
+                    ctx.save();
+                    ctx.globalAlpha = bp.alpha;
+                    ctx.fillStyle = bp.color;
+                    ctx.shadowColor = "#f7dc92";
+                    ctx.shadowBlur = 8;
+                    ctx.beginPath();
+                    ctx.arc(bp.x, bp.y, bp.size, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                  }
+                }
+              } catch (_) {}
+
+              if (!prefersReducedMotion) {
+                requestAnimationFrame(animateCanvas);
+              }
+            }
+
+            initParticles();
+            animateCanvas();
+            window.addEventListener("resize", resizeCanvas);
+          }
+        } catch (_) {}
+
+        /* =========================================================
+           4. ENVELOPE OPENING & CLOSING CHOREOGRAPHY
+        ========================================================= */
+        function triggerShimmer() {
+          cardShimmer.classList.remove("run-shimmer");
+          void cardShimmer.offsetWidth;
+          cardShimmer.classList.add("run-shimmer");
+        }
+
+        function openInvitation() {
+          if (isOpened || isAnimating) return;
+          isAnimating = true;
+          openSealBtn.disabled = true;
+          clearTimers();
+
+          // Always start at Card 1 (स्नेह निमंत्रण) when opening the envelope
+          showEvent(0);
+
+          const rect = openSealBtn.getBoundingClientRect();
+          triggerSealBurst(
+            rect.left + rect.width / 2,
+            rect.top + rect.height / 2,
+          );
+
+          if ("vibrate" in navigator) {
+            try {
+              navigator.vibrate(45);
+            } catch (_) {}
+          }
+
+          if (prefersReducedMotion) {
+            sceneEl.classList.add("is-opening", "is-opened");
+            waxSealWrap.classList.add("seal-broken");
+            envelopeFlap.classList.add("flap-open", "flap-behind");
+            peekCard.classList.add("card-rising");
+            cardModal.classList.add("modal-visible");
+            cardModal.setAttribute("aria-hidden", "false");
+            isOpened = true;
+            isAnimating = false;
+            return;
+          }
+
+          // t = 0ms: Wax seal bursts & fades; top flap rotates open (650ms)
+          sceneEl.classList.add("is-opening");
+          waxSealWrap.classList.add("seal-broken");
+          envelopeFlap.classList.add("flap-open");
+
+          // t = 320ms: Flap passes 90deg -> drop z-index to 1 (strictly behind peek card at z-index: 4)
+          schedule(() => {
+            envelopeFlap.classList.add("flap-behind");
+          }, 320);
+
+          // t = 650ms: Peek card glides smoothly upward strictly ABOVE the opened gold-lined flap
+          schedule(() => {
+            peekCard.classList.add("card-rising");
+          }, 650);
+
+          // t = 1250ms: Full centered invitation modal opens cleanly showing Card 1 (स्नेह निमंत्रण)
+          schedule(() => {
+            sceneEl.classList.add("is-opened");
+            cardModal.classList.add("modal-visible");
+            cardModal.setAttribute("aria-hidden", "false");
+            triggerShimmer();
+            isOpened = true;
+            isAnimating = false;
+          }, 1250);
+        }
+
+        function closeInvitation() {
+          if (!isOpened || isAnimating) return;
+          isAnimating = true;
+          clearTimers();
+
+          if (prefersReducedMotion) {
+            cardModal.classList.remove("modal-visible");
+            cardModal.setAttribute("aria-hidden", "true");
+            sceneEl.classList.remove("is-opened", "is-opening");
+            peekCard.classList.remove("card-rising");
+            envelopeFlap.classList.remove("flap-behind", "flap-open");
+            waxSealWrap.classList.remove("seal-broken");
+            openSealBtn.disabled = false;
+            isOpened = false;
+            isAnimating = false;
+            return;
+          }
+
+          cardModal.classList.remove("modal-visible");
+          cardModal.setAttribute("aria-hidden", "true");
+          sceneEl.classList.remove("is-opened");
+
+          schedule(() => {
+            peekCard.classList.remove("card-rising");
+          }, 300);
+
+          schedule(() => {
+            envelopeFlap.classList.remove("flap-open");
+          }, 820);
+
+          schedule(() => {
+            envelopeFlap.classList.remove("flap-behind");
+          }, 1100);
+
+          schedule(() => {
+            waxSealWrap.classList.remove("seal-broken");
+            sceneEl.classList.remove("is-opening");
+            openSealBtn.disabled = false;
+            isOpened = false;
+            isAnimating = false;
+          }, 1420);
+        }
+
+        openSealBtn.addEventListener("click", openInvitation);
+        closeEnvelopeBtn.addEventListener("click", closeInvitation);
+        cardModal.addEventListener("click", (e) => {
+          if (e.target === cardModal) closeInvitation();
+        });
+
+        /* =========================================================
+           5. MULTI-EVENT CARD RENDERING & EFFORTLESS PAGE NAVIGATION
+        ========================================================= */
+        function buildCeremonyDots() {
+          ceremonyDots.innerHTML = "";
+          weddingEvents.forEach((ev, idx) => {
+            const dot = document.createElement("button");
+            dot.type = "button";
+            dot.className = "ceremony-dot";
+            dot.setAttribute("role", "tab");
+            dot.setAttribute(
+              "aria-label",
+              `${ev.title} (${idx + 1} / ${weddingEvents.length})`,
+            );
+            dot.setAttribute("title", ev.title);
+            dot.addEventListener("click", () => {
+              if (idx !== currentEventIndex) {
+                showEvent(idx, idx > currentEventIndex ? "next" : "prev");
+              }
+            });
+            ceremonyDots.appendChild(dot);
+          });
+        }
+
+        function showEvent(index, direction) {
+          if (index < 0 || index >= weddingEvents.length) return;
+          currentEventIndex = index;
+          const ev = weddingEvents[currentEventIndex];
+
+          royalCard.dataset.theme = ev.theme;
+          document.documentElement.style.setProperty(
+            "--ambient-theme-glow",
+            ev.glow,
+          );
+
+          ceremonyEmblem.innerHTML = ev.emblem;
+          eventLabel.textContent = ev.label;
+          eventTitle.textContent = ev.title;
+
+          if (ev.type === "couple") {
+            eventDescription.classList.add("hidden-section");
+            detailsPanel.classList.add("hidden-section");
+            coupleInvitationBox.classList.remove("hidden-section");
+
+            guestSalutation.textContent = ev.salutation;
+            guestMessage.textContent = ev.message;
+            groomName.textContent = ev.groomName;
+            groomParents.textContent = ev.groomParents;
+            brideName.textContent = ev.brideName;
+            brideParents.textContent = ev.brideParents;
+            familyClosing.textContent = ev.closing;
+          } else {
+            coupleInvitationBox.classList.add("hidden-section");
+            eventDescription.classList.remove("hidden-section");
+            detailsPanel.classList.remove("hidden-section");
+
+            eventDescription.innerHTML = ev.description;
+            eventDate.textContent = ev.date;
+            eventTime.textContent = ev.time;
+            eventVenue.textContent = ev.venue;
+          }
+
+          // Reset scroll position to top when switching pages
+          if (cardScrollArea) {
+            cardScrollArea.scrollTop = 0;
+          }
+
+          eventCounter.textContent = `${String(currentEventIndex + 1).padStart(2, "0")} / ${String(weddingEvents.length).padStart(2, "0")}`;
+
+          prevEventBtn.disabled = currentEventIndex === 0;
+          nextEventBtn.disabled =
+            currentEventIndex === weddingEvents.length - 1;
+
+          const dots = ceremonyDots.querySelectorAll(".ceremony-dot");
+          dots.forEach((dot, i) => {
+            dot.classList.toggle("active", i === currentEventIndex);
+            dot.setAttribute(
+              "aria-selected",
+              i === currentEventIndex ? "true" : "false",
+            );
+          });
+
+          if (direction && !prefersReducedMotion) {
+            cardContentBody.classList.remove(
+              "anim-slide-next",
+              "anim-slide-prev",
+            );
+            void cardContentBody.offsetWidth;
+            cardContentBody.classList.add(
+              direction === "next" ? "anim-slide-next" : "anim-slide-prev",
+            );
+            triggerShimmer();
+          }
+        }
+
+        prevEventBtn.addEventListener("click", () => {
+          if (currentEventIndex > 0) showEvent(currentEventIndex - 1, "prev");
+        });
+
+        nextEventBtn.addEventListener("click", () => {
+          if (currentEventIndex < weddingEvents.length - 1) {
+            showEvent(currentEventIndex + 1, "next");
+          }
+        });
+
+        /* Keyboard Navigation (Left/Right Arrows + Escape) */
+        window.addEventListener("keydown", (e) => {
+          if (!isOpened) return;
+          if (
+            e.key === "ArrowRight" &&
+            currentEventIndex < weddingEvents.length - 1
+          ) {
+            showEvent(currentEventIndex + 1, "next");
+          } else if (e.key === "ArrowLeft" && currentEventIndex > 0) {
+            showEvent(currentEventIndex - 1, "prev");
+          } else if (e.key === "Escape") {
+            closeInvitation();
+          }
+        });
+
+        /* Touch Swipe Navigation on Card */
+        let touchStartX = 0;
+        let touchStartY = 0;
+
+        royalCard.addEventListener(
+          "touchstart",
+          (e) => {
+            if (!e.touches || !e.touches.length) return;
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+          },
+          { passive: true },
+        );
+
+        royalCard.addEventListener(
+          "touchend",
+          (e) => {
+            if (!e.changedTouches || !e.changedTouches.length) return;
+            const dx = e.changedTouches[0].clientX - touchStartX;
+            const dy = e.changedTouches[0].clientY - touchStartY;
+            if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+              if (dx < 0 && currentEventIndex < weddingEvents.length - 1) {
+                showEvent(currentEventIndex + 1, "next");
+              } else if (dx > 0 && currentEventIndex > 0) {
+                showEvent(currentEventIndex - 1, "prev");
+              }
+            }
+          },
+          { passive: true },
+        );
+
+        /* =========================================================
+           6. SUBTLE MOUSE PARALLAX (DESKTOP ONLY, DISABLED ONCE OPENED)
+        ========================================================= */
+        let isTouchDevice = false;
+
+        window.addEventListener(
+          "touchstart",
+          () => {
+            isTouchDevice = true;
+            if (!isOpened && !isAnimating) {
+              envelopeEl.style.transform =
+                "rotateX(6deg) rotateY(0deg) rotateZ(-1deg)";
+            }
+          },
+          { passive: true },
+        );
+
+        window.addEventListener("mousemove", (e) => {
+          if (isTouchDevice || isOpened || isAnimating || prefersReducedMotion)
+            return;
+          const xNorm = e.clientX / window.innerWidth - 0.5;
+          const yNorm = e.clientY / window.innerHeight - 0.5;
+          envelopeEl.style.transform = `rotateX(${6 - yNorm * 8}deg) rotateY(${xNorm * 10}deg) rotateZ(${-1 + xNorm * 2.5}deg)`;
+        });
+
+        /* =========================================================
+           7. INITIALIZE CARDS (Starts on Card 1: स्नेह निमंत्रण)
+        ========================================================= */
+        buildCeremonyDots();
+        showEvent(0);
+      })();
+    </script>
+  </body>
+</html>
