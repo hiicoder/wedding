@@ -2045,7 +2045,8 @@
           }
         }
 
-        musicToggleBtn.addEventListener("click", () => {
+        musicToggleBtn.addEventListener("click", (e) => {
+          e.stopPropagation(); // Prevents triggering the global first-tap listener
           if (isMusicPlaying) {
             userMutedManually = true;
             pauseBackgroundMusic();
@@ -2054,6 +2055,32 @@
             playBackgroundMusic();
           }
         });
+
+        // 1. Try to autoplay immediately when the page loads
+        window.addEventListener("load", () => {
+          if (!userMutedManually) {
+            playBackgroundMusic();
+          }
+        });
+
+        // 2. Fallback: If browser blocks autoplay, start on the very first tap/click anywhere
+        function unlockAudioOnFirstInteraction() {
+          if (!isMusicPlaying && !userMutedManually) {
+            playBackgroundMusic();
+          }
+          window.removeEventListener("click", unlockAudioOnFirstInteraction);
+          window.removeEventListener(
+            "touchstart",
+            unlockAudioOnFirstInteraction,
+          );
+          window.removeEventListener("keydown", unlockAudioOnFirstInteraction);
+        }
+
+        window.addEventListener("click", unlockAudioOnFirstInteraction);
+        window.addEventListener("touchstart", unlockAudioOnFirstInteraction, {
+          passive: true,
+        });
+        window.addEventListener("keydown", unlockAudioOnFirstInteraction);
 
         /* =========================================================
            7. INITIALIZE CARDS (Starts on Card 1: स्नेह निमंत्रण)
