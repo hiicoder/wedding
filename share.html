@@ -235,8 +235,9 @@
         function buildInviteUrl() {
           const name = guestInput.value.trim();
           if (!name) return BASE_URL;
-          const encoded = encodeURIComponent(name).replace(/%20/g, "+");
-          return `${BASE_URL}?guest=${encoded}`;
+          // Keep Hindi readable; only replace spaces with "+" and strip URL-breaking symbols
+          const cleanName = name.replace(/[&#?=]/g, "").replace(/\s+/g, "+");
+          return `${BASE_URL}?guest=${cleanName}`;
         }
 
         function updateLinks() {
