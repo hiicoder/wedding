@@ -971,7 +971,29 @@ body {
   color: var(--card-accent);
   flex-shrink: 0;
 }
+.map-direction-btn {
+  margin: 4px auto 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: var(--card-btn-bg);
+  color: var(--card-accent);
+  font-size: 12px;
+  text-decoration: none;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.2s ease;
+}
 
+.map-direction-btn:hover {
+  background: var(--card-btn-hover-bg);
+  color: var(--card-btn-hover-text);
+  transform: translateY(-1px);
+}
 .hidden-section {
   display: none !important;
 }

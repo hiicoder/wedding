@@ -1040,6 +1040,30 @@
                         <circle cx="12" cy="10" r="3"></circle>
                       </svg>
                       <span id="eventVenue"></span>
+                      <a
+                        id="eventMapLink"
+                        class="map-direction-btn hidden-section"
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <polygon
+                            points="3 11 22 2 13 21 11 13 3 11"
+                          ></polygon>
+                        </svg>
+                        <span>लोकेशन देखें (Google Maps)</span>
+                      </a>
                     </div>
                   </div>
 
@@ -1167,7 +1191,7 @@
         const urlParams = new URLSearchParams(window.location.search);
         const customGuest = (urlParams.get("guest") || "").trim();
         const guestGreeting = customGuest
-          ? `आदरणीय ${customGuest},`
+          ? `आदरणीय, ${customGuest},`
           : "मान्यवर,";
 
         const weddingEvents = [
@@ -1207,6 +1231,7 @@
             date: "तिथि : तारीख यहाँ लिखें",
             time: "समय : दोपहर 12:00 बजे",
             venue: "स्थान : समारोह स्थल का नाम",
+            mapUrl: "https://maps.app.goo.gl/YOUR_LINK_HERE",
             emblem: `
               <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
                 <path d="M24 7 C28 15 29 22 24 31 C19 22 20 15 24 7 Z" fill="currentColor" fill-opacity="0.22"/>
@@ -1229,6 +1254,7 @@
             date: "तिथि : तारीख यहाँ लिखें",
             time: "समय : शाम 4:00 बजे",
             venue: "स्थान : समारोह स्थल का नाम",
+            mapUrl: "https://maps.app.goo.gl/YOUR_LINK_HERE",
             emblem: `
               <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
                 <path d="M24 40 C13 34 10 22 24 8 C38 22 35 34 24 40 Z" fill="currentColor" fill-opacity="0.14"/>
@@ -1252,6 +1278,7 @@
             date: "तिथि : तारीख यहाँ लिखें",
             time: "समय : सुबह 9:00 बजे",
             venue: "स्थान : समारोह स्थल का नाम",
+            mapUrl: "https://maps.app.goo.gl/YOUR_LINK_HERE",
             emblem: `
               <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M16 24 C14 31 17 38 24 38 C31 38 34 31 32 24 C30 20 18 20 16 24 Z" fill="currentColor" fill-opacity="0.16"/>
@@ -1274,6 +1301,7 @@
             date: "तिथि : तारीख यहाँ लिखें",
             time: "समय : सुबह 10:00 बजे",
             venue: "स्थान : समारोह स्थल का नाम",
+            mapUrl: "https://maps.app.goo.gl/YOUR_LINK_HERE",
             emblem: `
               <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
                 <circle cx="24" cy="24" r="6" fill="currentColor" fill-opacity="0.25"/>
@@ -1299,6 +1327,7 @@
             date: "तिथि : तारीख यहाँ लिखें",
             time: "समय : रात्रि 7:00 बजे",
             venue: "स्थान : समारोह स्थल का नाम",
+            mapUrl: "https://maps.app.goo.gl/YOUR_LINK_HERE",
             emblem: `
               <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
                 <path d="M24 34 C16 29 10 23 10 17 C10 13 13.5 10 17.5 10 C20.5 10 22.8 11.7 24 14 C25.2 11.7 27.5 10 30.5 10 C34.5 10 38 13 38 17 C38 23 32 29 24 34 Z" fill="currentColor" fill-opacity="0.18"/>
@@ -1318,6 +1347,7 @@
             date: "तिथि : तारीख यहाँ लिखें",
             time: "समय : रात्रि 7:30 बजे",
             venue: "स्थान : समारोह स्थल का नाम",
+            mapUrl: "https://maps.app.goo.gl/YOUR_LINK_HERE",
             emblem: `
               <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M24 7 C26 14 30 18 37 20 C30 22 26 26 24 33 C22 26 18 22 11 20 C18 18 22 14 24 7 Z" fill="currentColor" fill-opacity="0.18"/>
@@ -1802,6 +1832,7 @@
           if (index < 0 || index >= weddingEvents.length) return;
           currentEventIndex = index;
           const ev = weddingEvents[currentEventIndex];
+          const eventMapLink = document.getElementById("eventMapLink");
 
           royalCard.dataset.theme = ev.theme;
           document.documentElement.style.setProperty(
@@ -1835,7 +1866,12 @@
             eventTime.textContent = ev.time;
             eventVenue.textContent = ev.venue;
           }
-
+          if (ev.mapUrl) {
+            eventMapLink.href = ev.mapUrl;
+            eventMapLink.classList.remove("hidden-section");
+          } else {
+            eventMapLink.classList.add("hidden-section");
+          }
           // Reset scroll position to top when switching pages
           if (cardScrollArea) {
             cardScrollArea.scrollTop = 0;
