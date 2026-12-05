@@ -1604,3 +1604,123 @@ body {
 .music-toggle-btn.is-playing .icon-sound-off {
   display: none;
 }
+/* =========================================================
+   10. CONTACT / RSVP PAGE (CARD 8: संपर्क सूत्र)
+========================================================= */
+.royal-card[data-theme="contact"] {
+  --card-bg-1: #2f1238;
+  --card-bg-2: #16071c;
+  --card-border: #d9b260;
+  --card-accent: #f6d992;
+  --card-text: #fcf5ff;
+  --card-muted: #dfd0e8;
+  --card-panel-bg: rgba(14, 4, 20, 0.52);
+  --card-panel-border: rgba(217, 178, 96, 0.42);
+  --card-btn-bg: rgba(246, 228, 255, 0.1);
+  --card-btn-hover-bg: #e7c06e;
+  --card-btn-hover-text: #1c0824;
+}
+
+.contact-rsvp-box {
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.contact-note {
+  font-size: clamp(12px, 2.5vw, 13.5px);
+  line-height: 1.55;
+  color: var(--card-muted);
+  padding: 0 6px;
+}
+
+.contact-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.contact-card {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--card-panel-bg);
+  border: 1px solid var(--card-panel-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+}
+
+.contact-name {
+  font-family: "Yatra One", "Tiro Devanagari Hindi", serif;
+  font-size: clamp(14px, 3.2vw, 16px);
+  color: var(--card-text);
+  line-height: 1.25;
+}
+
+.contact-role {
+  font-size: clamp(11px, 2.3vw, 12.2px);
+  color: var(--card-muted);
+  margin-top: 2px;
+}
+
+.contact-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.contact-btn {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: var(--card-btn-bg);
+  color: var(--card-text);
+  font-size: 11.5px;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.contact-btn:hover {
+  background: var(--card-btn-hover-bg);
+  color: var(--card-btn-hover-text);
+  transform: translateY(-1px);
+}
+
+.contact-btn-wa {
+  border-color: rgba(94, 226, 152, 0.65);
+  color: #b9f6d2;
+}
+
+.rsvp-whatsapp-btn {
+  margin-top: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(94, 226, 152, 0.7);
+  background: linear-gradient(135deg, #219653 0%, #146c3a 100%);
+  color: #ffffff;
+  font-size: clamp(12px, 2.5vw, 13px);
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.rsvp-whatsapp-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(33, 150, 83, 0.4);
+}

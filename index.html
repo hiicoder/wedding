@@ -1120,6 +1120,24 @@
 
                     <div class="family-closing" id="familyClosing"></div>
                   </div>
+                  <!-- Dedicated Family Contact & RSVP Section (Card 8: संपर्क सूत्र) -->
+                  <div
+                    class="contact-rsvp-box hidden-section"
+                    id="contactRsvpBox"
+                  >
+                    <p class="contact-note" id="contactNote"></p>
+                    <div class="contact-list" id="contactList"></div>
+                    <a
+                      id="rsvpWhatsappBtn"
+                      class="rsvp-whatsapp-btn"
+                      href="#"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span>💬</span>
+                      <span>WhatsApp पर उपस्थिति की सूचना दें (RSVP)</span>
+                    </a>
+                  </div>
                 </div>
               </div>
 
@@ -1147,7 +1165,7 @@
                       id="eventCounter"
                       aria-live="polite"
                     >
-                      01 / 07
+                      01 / 08
                     </div>
                   </div>
 
@@ -1396,6 +1414,36 @@
                 <circle cx="35" cy="12" r="1.4" fill="currentColor"/>
               </svg>`,
           },
+          // 08 / 08: संपर्क सूत्र (Family Contact & RSVP)
+          {
+            type: "contact",
+            theme: "contact",
+            glow: "rgba(182, 118, 214, 0.28)",
+            label: "स्नेहिल स्वागत एवं मार्गदर्शन",
+            title: "संपर्क सूत्र",
+            note: "विवाह स्थल के दिशा-निर्देश या किसी भी जानकारी हेतु कृपया संपर्क करें",
+            contacts: [
+              {
+                name: "श्री हारगोविंद सिंह",
+                role: "वर पक्ष",
+                phone: "+91 98765 43210",
+                tel: "+919876543210",
+                whatsapp: "919876543210",
+              },
+              {
+                name: "परिवार सदस्य का नाम",
+                role: "संपर्क सूत्र",
+                phone: "+91 98765 43211",
+                tel: "+919876543211",
+                whatsapp: "919876543211",
+              },
+            ],
+            rsvpWhatsapp: "919876543210",
+            emblem: `
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 10h6l3 7-4 3a20 20 0 0 0 9 9l3-4 7 3v6a3 3 0 0 1-3 3C20 37 11 28 11 13a3 3 0 0 1 3-3z" fill="currentColor" fill-opacity="0.16"/>
+              </svg>`,
+          },
         ];
 
         /* =========================================================
@@ -1435,6 +1483,11 @@
         const brideName = document.getElementById("brideName");
         const brideParents = document.getElementById("brideParents");
         const familyClosing = document.getElementById("familyClosing");
+
+        const contactRsvpBox = document.getElementById("contactRsvpBox");
+        const contactNote = document.getElementById("contactNote");
+        const contactList = document.getElementById("contactList");
+        const rsvpWhatsappBtn = document.getElementById("rsvpWhatsappBtn");
 
         const prevEventBtn = document.getElementById("prevEventBtn");
         const nextEventBtn = document.getElementById("nextEventBtn");
@@ -1515,6 +1568,11 @@
                 "rgba(136, 168, 242, 0.36)",
                 "rgba(242, 214, 132, 0.34)",
                 "rgba(186, 204, 255, 0.30)",
+              ],
+              contact: [
+                "rgba(196, 138, 226, 0.34)",
+                "rgba(243, 206, 128, 0.32)",
+                "rgba(156, 102, 196, 0.30)",
               ],
             };
 
@@ -1962,6 +2020,7 @@
           if (ev.type === "couple") {
             eventDescription.classList.add("hidden-section");
             detailsPanel.classList.add("hidden-section");
+            contactRsvpBox.classList.add("hidden-section");
             coupleInvitationBox.classList.remove("hidden-section");
 
             guestSalutation.textContent = ev.salutation;
@@ -1971,8 +2030,37 @@
             brideName.textContent = ev.brideName;
             brideParents.textContent = ev.brideParents;
             familyClosing.textContent = ev.closing;
+          } else if (ev.type === "contact") {
+            coupleInvitationBox.classList.add("hidden-section");
+            eventDescription.classList.add("hidden-section");
+            detailsPanel.classList.add("hidden-section");
+            contactRsvpBox.classList.remove("hidden-section");
+
+            contactNote.textContent = ev.note;
+            contactList.innerHTML = ev.contacts
+              .map(
+                (c) => `
+                <div class="contact-card">
+                  <div class="contact-info">
+                    <div class="contact-name">${c.name}</div>
+                    <div class="contact-role">${c.role} • ${c.phone}</div>
+                  </div>
+                  <div class="contact-actions">
+                    <a class="contact-btn" href="tel:${c.tel}" aria-label="कॉल करें">📞 कॉल</a>
+                    <a class="contact-btn contact-btn-wa" href="https://wa.me/${c.whatsapp}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">💬 WA</a>
+                  </div>
+                </div>
+              `,
+              )
+              .join("");
+
+            const rsvpMsg = encodeURIComponent(
+              "॥ श्री गणेशाय नमः ॥\nसादर प्रणाम, हमें शुभ विवाह का निमंत्रण प्राप्त हुआ। हम सपरिवार पधारने के लिए अत्यंत उत्साहित हैं! 🙏",
+            );
+            rsvpWhatsappBtn.href = `https://wa.me/${ev.rsvpWhatsapp}?text=${rsvpMsg}`;
           } else {
             coupleInvitationBox.classList.add("hidden-section");
+            contactRsvpBox.classList.add("hidden-section");
             eventDescription.classList.remove("hidden-section");
             detailsPanel.classList.remove("hidden-section");
 
