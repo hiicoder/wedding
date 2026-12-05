@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>निमंत्रण लिंक जनरेटर — परिवार उपयोग हेतु</title>
+
+    <!-- Same Royal Gold Favicon -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%233b0d1b' stroke='%23e9cf8b' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23c9a24b' stroke-width='1' stroke-dasharray='3 2'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='30' fill='%23faecc6' font-family='serif'%3E%E0%A5%90%3C/text%3E%3C/svg%3E"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Yatra+One&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: radial-gradient(
+          ellipse at 50% 35%,
+          #531c2a 0%,
+          #2b0b16 55%,
+          #15050b 100%
+        );
+        color: #fff7e6;
+        font-family: "Tiro Devanagari Hindi", Georgia, serif;
+      }
+
+      .panel {
+        width: min(460px, 100%);
+        padding: 26px 22px;
+        border-radius: 16px;
+        background: linear-gradient(150deg, #3b0d1b 0%, #1d050d 100%);
+        border: 1.5px solid #d8ae56;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+        text-align: center;
+      }
+
+      .tag {
+        font-size: 12px;
+        letter-spacing: 1.6px;
+        color: #f6d586;
+      }
+
+      h1 {
+        margin-top: 6px;
+        font-family: "Yatra One", serif;
+        font-size: 26px;
+        font-weight: 400;
+        color: #fff7e6;
+      }
+
+      .sub {
+        margin-top: 4px;
+        font-size: 13px;
+        color: #e8d3b3;
+      }
+
+      .field {
+        margin-top: 20px;
+        text-align: left;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 13.5px;
+        color: #f6d586;
+      }
+
+      input {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 10px;
+        border: 1px solid rgba(216, 174, 86, 0.55);
+        background: rgba(16, 3, 8, 0.65);
+        color: #fff7e6;
+        font-family: inherit;
+        font-size: 15px;
+        outline: none;
+      }
+
+      input:focus {
+        border-color: #faecc6;
+        box-shadow: 0 0 0 3px rgba(233, 207, 139, 0.2);
+      }
+
+      .preview-box {
+        margin-top: 16px;
+        padding: 12px;
+        border-radius: 10px;
+        background: rgba(16, 3, 8, 0.52);
+        border: 1px dashed rgba(216, 174, 86, 0.45);
+        text-align: left;
+        word-break: break-all;
+        font-size: 12.5px;
+        color: #e8d3b3;
+        line-height: 1.5;
+      }
+
+      .btn-group {
+        margin-top: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      button,
+      a.btn {
+        width: 100%;
+        padding: 11px 16px;
+        border-radius: 999px;
+        border: 1px solid #d8ae56;
+        font-family: inherit;
+        font-size: 14.5px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition:
+          transform 0.2s ease,
+          opacity 0.2s ease;
+      }
+
+      button:active,
+      a.btn:active {
+        transform: scale(0.97);
+      }
+
+      .btn-whatsapp {
+        background: linear-gradient(135deg, #25a55f 0%, #167943 100%);
+        border-color: #5ee298;
+        color: #ffffff;
+      }
+
+      .btn-copy {
+        background: linear-gradient(135deg, #d8a642 0%, #9b6b19 100%);
+        color: #fffaf0;
+      }
+
+      .btn-preview {
+        background: rgba(255, 244, 214, 0.08);
+        color: #faecc6;
+      }
+
+      .status {
+        margin-top: 12px;
+        min-height: 20px;
+        font-size: 13px;
+        color: #f6d586;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="panel">
+      <div class="tag">॥ श्री गणेशाय नमः ॥</div>
+      <h1>निमंत्रण लिंक जनरेटर</h1>
+      <p class="sub">अतिथि का नाम लिखें और सीधे WhatsApp पर भेजें</p>
+
+      <div class="field">
+        <label for="guestInput">अतिथि का नाम (उदा. श्री राजेश शर्मा जी)</label>
+        <input
+          type="text"
+          id="guestInput"
+          placeholder="अतिथि का नाम यहाँ लिखें..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="preview-box" id="linkPreview"></div>
+
+      <div class="btn-group">
+        <a
+          id="whatsappBtn"
+          class="btn btn-whatsapp"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>💬</span>
+          <span>WhatsApp पर निमंत्रण भेजें</span>
+        </a>
+
+        <button type="button" class="btn-copy" id="copyBtn">
+          <span>📋</span>
+          <span>लिंक कॉपी करें</span>
+        </button>
+
+        <a
+          id="previewBtn"
+          class="btn btn-preview"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>✉️</span>
+          <span>कार्ड प्रीव्यू देखें</span>
+        </a>
+      </div>
+
+      <div class="status" id="statusMsg" aria-live="polite"></div>
+    </main>
+
+    <script>
+      (function () {
+        // Update this if you rename Index.html to index.html
+        const BASE_URL = "https://hiicoder.github.io/wedding";
+
+        const guestInput = document.getElementById("guestInput");
+        const linkPreview = document.getElementById("linkPreview");
+        const whatsappBtn = document.getElementById("whatsappBtn");
+        const copyBtn = document.getElementById("copyBtn");
+        const previewBtn = document.getElementById("previewBtn");
+        const statusMsg = document.getElementById("statusMsg");
+
+        function buildInviteUrl() {
+          const name = guestInput.value.trim();
+          if (!name) return BASE_URL;
+          const encoded = encodeURIComponent(name).replace(/%20/g, "+");
+          return `${BASE_URL}?guest=${encoded}`;
+        }
+
+        function updateLinks() {
+          const url = buildInviteUrl();
+          const name = guestInput.value.trim();
+          const greeting = name ? `आदरणीय ${name},` : "मान्यवर,";
+
+          const whatsappText =
+            `॥ श्री गणेशाय नमः ॥\n\n` +
+            `${greeting}\n` +
+            `हमारे यहाँ *हिमांशु* संग *विधि* के शुभ विवाह के मांगलिक अवसर पर आपकी सपरिवार स्नेहमयी उपस्थिति सादर प्रार्थनीय है।\n\n` +
+            `कृपया निमंत्रण पत्र देखने हेतु नीचे दिए लिंक पर क्लिक करें:\n${url}`;
+
+          linkPreview.textContent = url;
+          previewBtn.href = url;
+          whatsappBtn.href = `https://wa.me/?text=${encodeURIComponent(whatsappText)}`;
+        }
+
+        guestInput.addEventListener("input", updateLinks);
+
+        copyBtn.addEventListener("click", () => {
+          const url = buildInviteUrl();
+          navigator.clipboard
+            .writeText(url)
+            .then(() => {
+              statusMsg.textContent = "लिंक कॉपी हो गया! ✓";
+              setTimeout(() => (statusMsg.textContent = ""), 2500);
+            })
+            .catch(() => {
+              statusMsg.textContent = "कृपया ऊपर से लिंक मैन्युअल कॉपी करें।";
+            });
+        });
+
+        updateLinks();
+      })();
+    </script>
+  </body>
+</html>
