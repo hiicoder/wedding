@@ -5,6 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>शुभ विवाह निमंत्रण — एक शुभ आरंभ</title>
 
+    <!-- WhatsApp / Social Share Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="शुभ विवाह निमंत्रण — हिमांशु संग विधि" />
+    <meta
+      property="og:description"
+      content="परमपिता परमेश्वर की असीम अनुकम्पा से इस मांगलिक अवसर पर आपकी सपरिवार स्नेहमयी उपस्थिति सादर प्रार्थनीय है।"
+    />
+    <meta
+      property="og:url"
+      content="https://hiicoder.github.io/wedding/Index.html"
+    />
+    <!-- Optional: upload a preview.jpg (1200x630) in your repo for a custom thumbnail -->
+    <meta
+      property="og:image"
+      content="https://hiicoder.github.io/wedding/preview.jpg"
+    />
+
     <!-- Google Fonts: Tiro Devanagari Hindi, Yatra One & Cormorant Garamond -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,11 +33,10 @@
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="style.css" />
-    <style></style>
   </head>
 
   <body>
-    <!-- Background Invitation Audio (Optional: place your own music.mp3 in the same folder) -->
+    <!-- Background Invitation Audio (Place your music.mp3 in the same folder) -->
     <audio id="bgMusic" loop preload="auto">
       <source src="music.mp3" type="audio/mpeg" />
     </audio>
@@ -372,7 +388,7 @@
               </svg>
             </div>
 
-            <!-- LAYER 8 (closed) -> LAYER 1 (open past 90deg): 3D Top Flap with Gold Inner Lining -->
+            <!-- LAYER 8 (closed) -> LAYER 1 (open): 3D Top Flap -->
             <div class="envelope-flap" id="envelopeFlap">
               <div class="flap-face flap-front">
                 <svg
@@ -628,7 +644,7 @@
                 <circle cx="10" cy="32" r="1.5" fill="currentColor" />
               </svg>
 
-              <!-- Scrollable Card Body (Nav below stays permanently pinned & visible) -->
+              <!-- Scrollable Card Body -->
               <div class="card-scroll-area" id="cardScrollArea">
                 <div class="card-content-body" id="cardContentBody">
                   <div class="card-ganesh-line">॥ श्री गणेशाय नमः ॥</div>
@@ -691,7 +707,6 @@
                         </radialGradient>
                       </defs>
 
-                      <!-- Soft Glowing Lotus Halo -->
                       <circle cx="70" cy="70" r="64" fill="url(#ganeshaAura)" />
                       <circle
                         cx="70"
@@ -767,7 +782,6 @@
                         />
                       </g>
 
-                      <!-- 3-Tiered Mukut (Crown) -->
                       <circle
                         cx="70"
                         cy="21"
@@ -807,7 +821,6 @@
                       <circle cx="62" cy="38.5" r="1.2" fill="#fff3c4" />
                       <circle cx="78" cy="38.5" r="1.2" fill="#fff3c4" />
 
-                      <!-- Graceful Ears -->
                       <path
                         d="M50 51 C33 44 23 56 26 73 C29 86 41 90 51 82"
                         fill="url(#ganeshaGoldMain)"
@@ -839,7 +852,6 @@
                         opacity="0.75"
                       />
 
-                      <!-- Head & Forehead -->
                       <path
                         d="M50 61 C49 47 58 43 70 43 C82 43 91 47 90 61 C90 73 84 82 76 86"
                         fill="url(#ganeshaGoldMain)"
@@ -849,7 +861,6 @@
                         stroke-linecap="round"
                       />
 
-                      <!-- Forehead Tilak -->
                       <path
                         d="M64.5 48 C64.5 55.5 75.5 55.5 75.5 48"
                         stroke="#b93225"
@@ -864,7 +875,6 @@
                       />
                       <circle cx="70" cy="51.2" r="1.9" fill="#c93527" />
 
-                      <!-- Gentle Eyes -->
                       <path
                         d="M55 58 Q59.5 55 64 57.5"
                         stroke="url(#ganeshaGoldDeep)"
@@ -892,7 +902,6 @@
                       <circle cx="59.8" cy="62.2" r="1.1" fill="#5d3308" />
                       <circle cx="80.2" cy="62.2" r="1.1" fill="#5d3308" />
 
-                      <!-- Curved Vamamukhi Trunk -->
                       <path
                         d="M63 68 C62 84 55 94 46 97 C39 99 36 105 41 110 C46 115 55 111 54 103 C53.5 99 49.5 98 48 101"
                         stroke="url(#ganeshaGoldMain)"
@@ -914,7 +923,6 @@
                         opacity="0.8"
                       />
 
-                      <!-- Tusks -->
                       <path
                         d="M56 76 C53 81 50 84 47 86"
                         stroke="#fff8e2"
@@ -928,7 +936,6 @@
                         stroke-linecap="round"
                       />
 
-                      <!-- Modak -->
                       <path
                         d="M47 104 C47 101 49 99.5 50.5 99.5 C52 99.5 54 101 54 104 C54 106.5 52.5 108 50.5 108 C48.5 108 47 106.5 47 104 Z"
                         fill="#e6a832"
@@ -936,7 +943,6 @@
                         stroke-width="0.7"
                       />
 
-                      <!-- Sacred Garland Base -->
                       <path
                         d="M52 117 Q70 124 88 117"
                         stroke="url(#ganeshaGoldMain)"
@@ -976,10 +982,21 @@
                     <span class="filigree-wing"></span>
                   </div>
 
-                  <!-- Standard Ceremony Description & Details (Cards 2-6) -->
+                  <!-- Standard Ceremony Description & Details (Cards 2-7) -->
                   <p class="ceremony-desc" id="eventDescription"></p>
 
                   <div class="details-panel" id="detailsPanel">
+                    <!-- Minimal Wedding Countdown (shown only on शुभ विवाह card) -->
+                    <div
+                      class="wedding-countdown hidden-section"
+                      id="weddingCountdown"
+                    >
+                      <span class="countdown-label">शुभ विवाह में शेष :</span>
+                      <span class="countdown-values" id="countdownValues"
+                        >-- दिन : -- घंटे : -- मिनट</span
+                      >
+                    </div>
+
                     <div class="detail-row">
                       <svg
                         class="detail-svg"
@@ -1040,31 +1057,30 @@
                         <circle cx="12" cy="10" r="3"></circle>
                       </svg>
                       <span id="eventVenue"></span>
-                      <a
-                        id="eventMapLink"
-                        class="map-direction-btn hidden-section"
-                        href="#"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <svg
-                          width="14"
-                          height="14"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="2"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <polygon
-                            points="3 11 22 2 13 21 11 13 3 11"
-                          ></polygon>
-                        </svg>
-                        <span>लोकेशन देखें (Google Maps)</span>
-                      </a>
                     </div>
+
+                    <a
+                      id="eventMapLink"
+                      class="map-direction-btn hidden-section"
+                      href="#"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+                      </svg>
+                      <span>लोकेशन देखें (Google Maps)</span>
+                    </a>
                   </div>
 
                   <!-- Dedicated Formal Hindi Invitation & Couple Showcase (Card 1: स्नेह निमंत्रण) -->
@@ -1148,31 +1164,49 @@
           </div>
         </article>
 
-        <!-- Close Envelope Button -->
-        <button
-          type="button"
-          class="close-envelope-btn"
-          id="closeEnvelopeBtn"
-          aria-label="लिफाफा बंद करें"
-        >
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
+        <!-- Action Row Below Card -->
+        <div class="modal-action-row">
+          <button
+            type="button"
+            class="blessings-btn"
+            id="blessingsBtn"
+            aria-label="पुष्प वर्षा एवं आशीर्वाद दें"
           >
-            <path
-              d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
-            />
-            <polyline points="22,6 12,13 2,6" />
-          </svg>
-          <span>लिफाफा बंद करें</span>
-        </button>
+            <span>🌸</span>
+            <span>आशीर्वाद दें</span>
+          </button>
+
+          <button
+            type="button"
+            class="close-envelope-btn"
+            id="closeEnvelopeBtn"
+            aria-label="लिफाफा बंद करें"
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+              />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
+            <span>लिफाफा बंद करें</span>
+          </button>
+        </div>
+
+        <div class="blessing-toast" id="blessingToast" aria-live="polite">
+          <div class="blessing-toast-box">
+            आपके स्नेह एवं आशीर्वाद के लिए हृदय से धन्यवाद! 🙏
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1185,13 +1219,13 @@
           window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
         /* =========================================================
-           1. WEDDING CEREMONIES DATA (7 CARDS — स्नेह निमंत्रण IS CARD 1)
+           1. WEDDING CEREMONIES DATA (7 CARDS)
         ========================================================= */
         // Read ?guest=Name from URL (falls back to "मान्यवर," if not provided)
         const urlParams = new URLSearchParams(window.location.search);
         const customGuest = (urlParams.get("guest") || "").trim();
         const guestGreeting = customGuest
-          ? `आदरणीय, ${customGuest},`
+          ? `आदरणीय ${customGuest},`
           : "मान्यवर,";
 
         const weddingEvents = [
@@ -1382,6 +1416,8 @@
         const eventDate = document.getElementById("eventDate");
         const eventTime = document.getElementById("eventTime");
         const eventVenue = document.getElementById("eventVenue");
+        const eventMapLink = document.getElementById("eventMapLink");
+        const weddingCountdown = document.getElementById("weddingCountdown");
 
         const detailsPanel = document.getElementById("detailsPanel");
         const coupleInvitationBox = document.getElementById(
@@ -1418,9 +1454,11 @@
         }
 
         /* =========================================================
-           3. CANVAS2D AMBIENT ENGINE (WRAPPED SAFELY IN TRY/CATCH)
+           3. CANVAS2D AMBIENT ENGINE
         ========================================================= */
         let triggerSealBurst = function () {};
+        let triggerPetalShower = function () {};
+        let setCanvasTheme = function () {};
 
         try {
           const canvas = document.getElementById("ambientCanvas");
@@ -1436,6 +1474,44 @@
             const goldDust = [];
             const petals = [];
             const burstParticles = [];
+
+            const themePetalPalettes = {
+              nimantran: [
+                "rgba(232, 162, 54, 0.36)",
+                "rgba(186, 62, 88, 0.34)",
+                "rgba(243, 206, 128, 0.30)",
+              ],
+              tilak: [
+                "rgba(238, 122, 48, 0.38)",
+                "rgba(245, 186, 78, 0.32)",
+                "rgba(212, 76, 46, 0.32)",
+              ],
+              mehndi: [
+                "rgba(116, 184, 96, 0.36)",
+                "rgba(214, 196, 94, 0.30)",
+                "rgba(76, 148, 88, 0.34)",
+              ],
+              madwa: [
+                "rgba(226, 174, 78, 0.36)",
+                "rgba(196, 132, 68, 0.32)",
+                "rgba(248, 218, 142, 0.30)",
+              ],
+              haldi: [
+                "rgba(255, 210, 64, 0.42)",
+                "rgba(242, 168, 38, 0.38)",
+                "rgba(255, 232, 126, 0.34)",
+              ],
+              wedding: [
+                "rgba(224, 68, 98, 0.40)",
+                "rgba(245, 196, 92, 0.34)",
+                "rgba(184, 36, 68, 0.36)",
+              ],
+              reception: [
+                "rgba(136, 168, 242, 0.36)",
+                "rgba(242, 214, 132, 0.34)",
+                "rgba(186, 204, 255, 0.30)",
+              ],
+            };
 
             function resizeCanvas() {
               dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1482,12 +1558,7 @@
               }
 
               const petalCount = isMobile ? 10 : 16;
-              const petalColors = [
-                "rgba(232, 162, 54, 0.34)",
-                "rgba(214, 112, 62, 0.30)",
-                "rgba(186, 62, 88, 0.32)",
-                "rgba(243, 206, 128, 0.28)",
-              ];
+              const petalColors = themePetalPalettes.nimantran;
               for (let i = 0; i < petalCount; i++) {
                 petals.push({
                   x: Math.random() * width,
@@ -1503,6 +1574,14 @@
                 });
               }
             }
+
+            setCanvasTheme = function (themeName) {
+              const palette =
+                themePetalPalettes[themeName] || themePetalPalettes.nimantran;
+              for (let i = 0; i < petals.length; i++) {
+                petals[i].color = palette[i % palette.length];
+              }
+            };
 
             triggerSealBurst = function (originX, originY) {
               if (prefersReducedMotion) return;
@@ -1535,6 +1614,34 @@
                   angle: Math.random() * Math.PI * 2,
                   spin: (Math.random() - 0.5) * 0.14,
                   color: colors[Math.floor(Math.random() * colors.length)],
+                });
+              }
+            };
+
+            triggerPetalShower = function () {
+              if (prefersReducedMotion) return;
+              const colors = [
+                "#ffca3a",
+                "#ff924c",
+                "#e63963",
+                "#f7dc92",
+                "#ff758f",
+              ];
+              for (let i = 0; i < 75; i++) {
+                burstParticles.push({
+                  x: Math.random() * width,
+                  y: -15 - Math.random() * 140,
+                  vx: (Math.random() - 0.5) * 2.4,
+                  vy: 1.8 + Math.random() * 3.4,
+                  size: 6 + Math.random() * 6,
+                  alpha: 0.96,
+                  decay: 0.0055 + Math.random() * 0.005,
+                  gravity: 0.025,
+                  drag: 0.992,
+                  isPetal: true,
+                  angle: Math.random() * Math.PI * 2,
+                  spin: (Math.random() - 0.5) * 0.1,
+                  color: colors[i % colors.length],
                 });
               }
             };
@@ -1698,7 +1805,6 @@
           openSealBtn.disabled = true;
           clearTimers();
 
-          // Always start at Card 1 (स्नेह निमंत्रण) when opening the envelope
           showEvent(0);
           if (!userMutedManually) {
             playBackgroundMusic();
@@ -1728,22 +1834,18 @@
             return;
           }
 
-          // t = 0ms: Wax seal bursts & fades; top flap rotates open (650ms)
           sceneEl.classList.add("is-opening");
           waxSealWrap.classList.add("seal-broken");
           envelopeFlap.classList.add("flap-open");
 
-          // t = 320ms: Flap passes 90deg -> drop z-index to 1 (strictly behind peek card at z-index: 4)
           schedule(() => {
             envelopeFlap.classList.add("flap-behind");
           }, 320);
 
-          // t = 650ms: Peek card glides smoothly upward strictly ABOVE the opened gold-lined flap
           schedule(() => {
             peekCard.classList.add("card-rising");
           }, 650);
 
-          // t = 1250ms: Full centered invitation modal opens cleanly showing Card 1 (स्नेह निमंत्रण)
           schedule(() => {
             sceneEl.classList.add("is-opened");
             cardModal.classList.add("modal-visible");
@@ -1758,7 +1860,8 @@
           if (!isOpened || isAnimating) return;
           isAnimating = true;
           clearTimers();
-          pauseBackgroundMusic(); // Stop audio when envelope closes
+          pauseBackgroundMusic();
+          royalCard.style.transform = "";
 
           if (prefersReducedMotion) {
             cardModal.classList.remove("modal-visible");
@@ -1805,7 +1908,7 @@
         });
 
         /* =========================================================
-           5. MULTI-EVENT CARD RENDERING & EFFORTLESS PAGE NAVIGATION
+           5. MULTI-EVENT CARD RENDERING & NAVIGATION
         ========================================================= */
         function buildCeremonyDots() {
           ceremonyDots.innerHTML = "";
@@ -1832,13 +1935,20 @@
           if (index < 0 || index >= weddingEvents.length) return;
           currentEventIndex = index;
           const ev = weddingEvents[currentEventIndex];
-          const eventMapLink = document.getElementById("eventMapLink");
 
           royalCard.dataset.theme = ev.theme;
+          setCanvasTheme(ev.theme);
           document.documentElement.style.setProperty(
             "--ambient-theme-glow",
             ev.glow,
           );
+
+          if (weddingCountdown) {
+            weddingCountdown.classList.toggle(
+              "hidden-section",
+              ev.theme !== "wedding",
+            );
+          }
 
           ceremonyEmblem.innerHTML = ev.emblem;
           eventLabel.textContent = ev.label;
@@ -1866,13 +1976,14 @@
             eventTime.textContent = ev.time;
             eventVenue.textContent = ev.venue;
           }
+
           if (ev.mapUrl) {
             eventMapLink.href = ev.mapUrl;
             eventMapLink.classList.remove("hidden-section");
           } else {
             eventMapLink.classList.add("hidden-section");
           }
-          // Reset scroll position to top when switching pages
+
           if (cardScrollArea) {
             cardScrollArea.scrollTop = 0;
           }
@@ -1915,7 +2026,6 @@
           }
         });
 
-        /* Keyboard Navigation (Left/Right Arrows + Escape) */
         window.addEventListener("keydown", (e) => {
           if (!isOpened) return;
           if (
@@ -1930,7 +2040,6 @@
           }
         });
 
-        /* Touch Swipe Navigation on Card */
         let touchStartX = 0;
         let touchStartY = 0;
 
@@ -1962,7 +2071,7 @@
         );
 
         /* =========================================================
-           6. SUBTLE MOUSE PARALLAX (DESKTOP ONLY, DISABLED ONCE OPENED)
+           6. SUBTLE MOUSE PARALLAX (ENVELOPE)
         ========================================================= */
         let isTouchDevice = false;
 
@@ -2015,7 +2124,6 @@
             masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
             masterGain.connect(audioCtx.destination);
 
-            // Warm Tanpura-like drone (Sa - Pa - Sa)
             const droneFreqs = [130.81, 196.0, 261.63];
             droneFreqs.forEach((freq, idx) => {
               const osc = audioCtx.createOscillator();
@@ -2048,7 +2156,6 @@
               );
               masterGain.gain.linearRampToValueAtTime(0.22, now + 1.2);
 
-              // Gentle pentatonic chimes
               if (!chimeInterval) {
                 const notes = [523.25, 587.33, 659.25, 783.99, 880.0];
                 chimeInterval = setInterval(() => {
@@ -2106,12 +2213,10 @@
                   setPlayingUI(true);
                 })
                 .catch((err) => {
-                  // Autoplay blocked before user gesture -> wait for first click/tap
                   if (err && err.name === "NotAllowedError") {
                     setPlayingUI(false);
                     return;
                   }
-                  // Actual media error (e.g. missing music.mp3) -> use calm synth
                   startCalmSynth();
                 });
               return;
@@ -2140,14 +2245,12 @@
           }
         });
 
-        // 1. Try to autoplay immediately when the page loads
         window.addEventListener("load", () => {
           if (!userMutedManually) {
             playBackgroundMusic();
           }
         });
 
-        // 2. Fallback: If browser blocks autoplay, start on the very first tap/click anywhere
         function unlockAudioOnFirstInteraction() {
           if (!isMusicPlaying && !userMutedManually) {
             playBackgroundMusic();
@@ -2167,7 +2270,65 @@
         window.addEventListener("keydown", unlockAudioOnFirstInteraction);
 
         /* =========================================================
-           7. INITIALIZE CARDS (Starts on Card 1: स्नेह निमंत्रण)
+           6.8. BLESSINGS SHOWER, 3D CARD TILT & WEDDING COUNTDOWN
+        ========================================================= */
+        const blessingsBtn = document.getElementById("blessingsBtn");
+        const blessingToast = document.getElementById("blessingToast");
+        let toastTimer = null;
+
+        if (blessingsBtn) {
+          blessingsBtn.addEventListener("click", () => {
+            triggerPetalShower();
+            triggerShimmer();
+            if ("vibrate" in navigator) {
+              try {
+                navigator.vibrate([30, 40, 30]);
+              } catch (_) {}
+            }
+            if (blessingToast) {
+              blessingToast.classList.add("show");
+              clearTimeout(toastTimer);
+              toastTimer = setTimeout(() => {
+                blessingToast.classList.remove("show");
+              }, 3000);
+            }
+          });
+        }
+
+        royalCard.addEventListener("mousemove", (e) => {
+          if (isTouchDevice || prefersReducedMotion || !isOpened) return;
+          const rect = royalCard.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          royalCard.style.transform = `perspective(1200px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg)`;
+        });
+
+        royalCard.addEventListener("mouseleave", () => {
+          royalCard.style.transform = "";
+        });
+
+        // Update this to your actual wedding date & time (IST: +05:30)
+        const WEDDING_DATE_ISO = "2027-02-14T19:00:00+05:30";
+        const countdownValues = document.getElementById("countdownValues");
+
+        function updateWeddingCountdown() {
+          if (!countdownValues) return;
+          const diff = new Date(WEDDING_DATE_ISO).getTime() - Date.now();
+          if (diff <= 0) {
+            countdownValues.textContent = "शुभ विवाह की हार्दिक शुभकामनाएँ! ✨";
+            return;
+          }
+          const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+          const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+          const mins = Math.floor((diff / (1000 * 60)) % 60);
+          countdownValues.textContent = `${days} दिन : ${String(hours).padStart(2, "0")} घंटे : ${String(mins).padStart(2, "0")} मिनट`;
+        }
+
+        updateWeddingCountdown();
+        setInterval(updateWeddingCountdown, 30000);
+
+        /* =========================================================
+           7. INITIALIZE CARDS
         ========================================================= */
         buildCeremonyDots();
         showEvent(0);
