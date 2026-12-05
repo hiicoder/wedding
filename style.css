@@ -1344,7 +1344,20 @@ body {
   --card-btn-hover-bg: #ecc06c;
   --card-btn-hover-text: #290713;
 }
-
+/* 07: बहूभात (Reception) — Deep Royal Midnight Sapphire & Gold */
+.royal-card[data-theme="reception"] {
+  --card-bg-1: #141f3d;
+  --card-bg-2: #090f21;
+  --card-border: #d9b462;
+  --card-accent: #f6dc96;
+  --card-text: #f5f7ff;
+  --card-muted: #ced7ee;
+  --card-panel-bg: rgba(7, 12, 28, 0.52);
+  --card-panel-border: rgba(217, 180, 98, 0.42);
+  --card-btn-bg: rgba(235, 242, 255, 0.1);
+  --card-btn-hover-bg: #e7c26f;
+  --card-btn-hover-text: #0b1226;
+}
 @media (max-height: 680px) {
   .ganesha-medallion {
     width: 54px;

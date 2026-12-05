@@ -1102,7 +1102,7 @@
                       id="eventCounter"
                       aria-live="polite"
                     >
-                      01 / 06
+                      01 / 07
                     </div>
                   </div>
 
@@ -1161,17 +1161,24 @@
           window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
         /* =========================================================
-           1. WEDDING CEREMONIES DATA (6 CARDS — स्नेह निमंत्रण IS CARD 1)
+           1. WEDDING CEREMONIES DATA (7 CARDS — स्नेह निमंत्रण IS CARD 1)
         ========================================================= */
+        // Read ?guest=Name from URL (falls back to "मान्यवर," if not provided)
+        const urlParams = new URLSearchParams(window.location.search);
+        const customGuest = (urlParams.get("guest") || "").trim();
+        const guestGreeting = customGuest
+          ? `आदरणीय ${customGuest},`
+          : "मान्यवर,";
+
         const weddingEvents = [
-          // 01 / 06: स्नेह निमंत्रण (FIRST CARD when envelope opens)
+          // 01 / 07: स्नेह निमंत्रण
           {
             type: "couple",
             theme: "nimantran",
             glow: "rgba(218, 158, 74, 0.30)",
             label: "मांगलिक परिणय निमंत्रण",
             title: "स्नेह निमंत्रण",
-            salutation: "मान्यवर,",
+            salutation: guestGreeting,
             message:
               "परमपिता परमेश्वर की असीम अनुकम्पा से हमारे यहाँ निम्नलिखित मांगलिक अवसर पर आपकी सपरिवार स्नेहमयी उपस्थिति सादर प्रार्थनीय है।",
             groomName: "चिरंजीव हिमांशु कुमार",
@@ -1189,7 +1196,7 @@
               </svg>`,
           },
 
-          // 02 / 06: तिलक समारोह
+          // 02 / 07: तिलक समारोह
           {
             theme: "tilak",
             glow: "rgba(222, 118, 52, 0.26)",
@@ -1211,7 +1218,7 @@
               </svg>`,
           },
 
-          // 03 / 06: मेहंदी समारोह
+          // 03 / 07: मेहंदी समारोह
           {
             theme: "mehndi",
             glow: "rgba(98, 152, 86, 0.25)",
@@ -1234,7 +1241,29 @@
               </svg>`,
           },
 
-          // 04 / 06: हल्दी समारोह
+          // 04 / 07: मड़वा समारोह
+          {
+            theme: "madwa",
+            glow: "rgba(218, 165, 72, 0.26)",
+            label: "वैदिक मंगल परंपरा",
+            title: "मड़वा समारोह",
+            description:
+              "मंगल गीतों और पावन रीति-रिवाजों के संग<br>विवाह उत्सव की शुभ शुरुआत",
+            date: "तिथि : तारीख यहाँ लिखें",
+            time: "समय : सुबह 9:00 बजे",
+            venue: "स्थान : समारोह स्थल का नाम",
+            emblem: `
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 24 C14 31 17 38 24 38 C31 38 34 31 32 24 C30 20 18 20 16 24 Z" fill="currentColor" fill-opacity="0.16"/>
+                <path d="M19 20 L18 16 H30 L29 20"/>
+                <path d="M24 16 C22 11 17 9 14 11 C16 14 19 16 24 16 Z"/>
+                <path d="M24 16 C26 11 31 9 34 11 C32 14 29 16 24 16 Z"/>
+                <path d="M24 16 C22 11 22 7 24 6 C26 7 26 11 24 16 Z"/>
+                <line x1="17" y1="38" x2="31" y2="38"/>
+              </svg>`,
+          },
+
+          // 05 / 07: हल्दी समारोह
           {
             theme: "haldi",
             glow: "rgba(235, 185, 65, 0.28)",
@@ -1259,29 +1288,7 @@
               </svg>`,
           },
 
-          // 05 / 06: मड़वा समारोह
-          {
-            theme: "madwa",
-            glow: "rgba(218, 165, 72, 0.26)",
-            label: "वैदिक मंगल परंपरा",
-            title: "मड़वा समारोह",
-            description:
-              "मंगल गीतों और पावन रीति-रिवाजों के संग<br>विवाह उत्सव की शुभ शुरुआत",
-            date: "तिथि : तारीख यहाँ लिखें",
-            time: "समय : सुबह 9:00 बजे",
-            venue: "स्थान : समारोह स्थल का नाम",
-            emblem: `
-              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 24 C14 31 17 38 24 38 C31 38 34 31 32 24 C30 20 18 20 16 24 Z" fill="currentColor" fill-opacity="0.16"/>
-                <path d="M19 20 L18 16 H30 L29 20"/>
-                <path d="M24 16 C22 11 17 9 14 11 C16 14 19 16 24 16 Z"/>
-                <path d="M24 16 C26 11 31 9 34 11 C32 14 29 16 24 16 Z"/>
-                <path d="M24 16 C22 11 22 7 24 6 C26 7 26 11 24 16 Z"/>
-                <line x1="17" y1="38" x2="31" y2="38"/>
-              </svg>`,
-          },
-
-          // 06 / 06: शुभ विवाह
+          // 06 / 07: शुभ विवाह
           {
             theme: "wedding",
             glow: "rgba(212, 92, 114, 0.28)",
@@ -1297,6 +1304,27 @@
                 <path d="M24 34 C16 29 10 23 10 17 C10 13 13.5 10 17.5 10 C20.5 10 22.8 11.7 24 14 C25.2 11.7 27.5 10 30.5 10 C34.5 10 38 13 38 17 C38 23 32 29 24 34 Z" fill="currentColor" fill-opacity="0.18"/>
                 <path d="M12 38 Q24 43 36 38"/>
                 <circle cx="24" cy="21" r="2" fill="currentColor"/>
+              </svg>`,
+          },
+
+          // 07 / 07: बहूभात (Reception)
+          {
+            theme: "reception",
+            glow: "rgba(116, 146, 224, 0.28)",
+            label: "नवदम्पति स्वागत एवं प्रीतिभोज",
+            title: "बहूभात (Reception)",
+            description:
+              "नवविवाहित युगल के स्वागत एवं प्रीतिभोज के शुभ अवसर पर<br>सपरिवार पधारकर अपना आशीर्वाद प्रदान करें",
+            date: "तिथि : तारीख यहाँ लिखें",
+            time: "समय : रात्रि 7:30 बजे",
+            venue: "स्थान : समारोह स्थल का नाम",
+            emblem: `
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M24 7 C26 14 30 18 37 20 C30 22 26 26 24 33 C22 26 18 22 11 20 C18 18 22 14 24 7 Z" fill="currentColor" fill-opacity="0.18"/>
+                <circle cx="24" cy="20" r="2.2" fill="currentColor"/>
+                <path d="M14 37 Q24 42 34 37"/>
+                <circle cx="13" cy="12" r="1.4" fill="currentColor"/>
+                <circle cx="35" cy="12" r="1.4" fill="currentColor"/>
               </svg>`,
           },
         ];
@@ -1700,6 +1728,7 @@
           if (!isOpened || isAnimating) return;
           isAnimating = true;
           clearTimers();
+          pauseBackgroundMusic(); // Stop audio when envelope closes
 
           if (prefersReducedMotion) {
             cardModal.classList.remove("modal-visible");
@@ -1934,6 +1963,11 @@
         let chimeInterval = null;
         let usingSynthFallback = false;
 
+        function setPlayingUI(playing) {
+          isMusicPlaying = playing;
+          musicToggleBtn.classList.toggle("is-playing", playing);
+        }
+
         function startCalmSynth() {
           const AudioContextClass =
             window.AudioContext || window.webkitAudioContext;
@@ -1942,7 +1976,7 @@
           if (!audioCtx) {
             audioCtx = new AudioContextClass();
             masterGain = audioCtx.createGain();
-            masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
             masterGain.connect(audioCtx.destination);
 
             // Warm Tanpura-like drone (Sa - Pa - Sa)
@@ -1962,55 +1996,66 @@
             });
           }
 
-          if (audioCtx.state === "suspended") {
-            audioCtx.resume();
-          }
+          const resumePromise =
+            audioCtx.state === "suspended"
+              ? audioCtx.resume()
+              : Promise.resolve();
 
-          masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
-          masterGain.gain.linearRampToValueAtTime(
-            0.22,
-            audioCtx.currentTime + 1.8,
-          );
-
-          // Gentle pentatonic chimes
-          if (!chimeInterval) {
-            const notes = [523.25, 587.33, 659.25, 783.99, 880.0];
-            chimeInterval = setInterval(() => {
-              if (!isMusicPlaying || !audioCtx || audioCtx.state !== "running")
-                return;
+          resumePromise
+            .then(() => {
+              if (userMutedManually) return;
               const now = audioCtx.currentTime;
-              const osc = audioCtx.createOscillator();
-              const gain = audioCtx.createGain();
-              osc.type = "sine";
-              osc.frequency.setValueAtTime(
-                notes[Math.floor(Math.random() * notes.length)],
+              masterGain.gain.cancelScheduledValues(now);
+              masterGain.gain.setValueAtTime(
+                Math.max(masterGain.gain.value, 0.0001),
                 now,
               );
-              gain.gain.setValueAtTime(0.0001, now);
-              gain.gain.exponentialRampToValueAtTime(0.06, now + 0.4);
-              gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
-              osc.connect(gain);
-              gain.connect(masterGain);
-              osc.start(now);
-              osc.stop(now + 3.4);
-            }, 3400);
-          }
+              masterGain.gain.linearRampToValueAtTime(0.22, now + 1.2);
 
-          usingSynthFallback = true;
-          isMusicPlaying = true;
-          musicToggleBtn.classList.add("is-playing");
+              // Gentle pentatonic chimes
+              if (!chimeInterval) {
+                const notes = [523.25, 587.33, 659.25, 783.99, 880.0];
+                chimeInterval = setInterval(() => {
+                  if (
+                    !isMusicPlaying ||
+                    !audioCtx ||
+                    audioCtx.state !== "running"
+                  )
+                    return;
+                  const t = audioCtx.currentTime;
+                  const osc = audioCtx.createOscillator();
+                  const gain = audioCtx.createGain();
+                  osc.type = "sine";
+                  osc.frequency.setValueAtTime(
+                    notes[Math.floor(Math.random() * notes.length)],
+                    t,
+                  );
+                  gain.gain.setValueAtTime(0.0001, t);
+                  gain.gain.exponentialRampToValueAtTime(0.06, t + 0.4);
+                  gain.gain.exponentialRampToValueAtTime(0.0001, t + 3.2);
+                  osc.connect(gain);
+                  gain.connect(masterGain);
+                  osc.start(t);
+                  osc.stop(t + 3.4);
+                }, 3400);
+              }
+
+              usingSynthFallback = true;
+              setPlayingUI(true);
+            })
+            .catch(() => {
+              setPlayingUI(false);
+            });
         }
 
         function stopCalmSynth() {
           if (audioCtx && masterGain) {
-            masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
-            masterGain.gain.linearRampToValueAtTime(
-              0.0001,
-              audioCtx.currentTime + 0.5,
-            );
+            const now = audioCtx.currentTime;
+            masterGain.gain.cancelScheduledValues(now);
+            masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+            masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.35);
           }
-          isMusicPlaying = false;
-          musicToggleBtn.classList.remove("is-playing");
+          setPlayingUI(false);
         }
 
         function playBackgroundMusic() {
@@ -2022,11 +2067,15 @@
             if (playPromise !== undefined) {
               playPromise
                 .then(() => {
-                  isMusicPlaying = true;
-                  musicToggleBtn.classList.add("is-playing");
+                  setPlayingUI(true);
                 })
-                .catch(() => {
-                  // No music.mp3 found or blocked -> use built-in calm synth
+                .catch((err) => {
+                  // Autoplay blocked before user gesture -> wait for first click/tap
+                  if (err && err.name === "NotAllowedError") {
+                    setPlayingUI(false);
+                    return;
+                  }
+                  // Actual media error (e.g. missing music.mp3) -> use calm synth
                   startCalmSynth();
                 });
               return;
@@ -2040,13 +2089,12 @@
             stopCalmSynth();
           } else if (bgMusic) {
             bgMusic.pause();
-            isMusicPlaying = false;
-            musicToggleBtn.classList.remove("is-playing");
+            setPlayingUI(false);
           }
         }
 
         musicToggleBtn.addEventListener("click", (e) => {
-          e.stopPropagation(); // Prevents triggering the global first-tap listener
+          e.stopPropagation();
           if (isMusicPlaying) {
             userMutedManually = true;
             pauseBackgroundMusic();
